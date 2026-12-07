@@ -261,7 +261,7 @@ Then navigate to **`http://localhost:8000`** in your browser.
   * **Abubakar Siddique** (23F-3003)
   * **Mubashra Afzal** (23F-3078)
   * **Zia Ur Rehman** (23F-0547)
-* **Project Supervisor:** **Mr. Umar Iqbal**, Assistant Professor
+* **Project Supervisor:** **Mr. Umar Iqbal**, Lecturer 
 
 ---
 
