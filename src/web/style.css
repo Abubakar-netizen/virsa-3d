@@ -1,17 +1,18 @@
 :root {
-  --bg-primary: #070b14;
-  --bg-secondary: #0f172a;
-  --bg-card: rgba(15, 23, 42, 0.85);
-  --border-color: rgba(255, 255, 255, 0.12);
+  --bg-primary: #090d16;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.88);
+  --border-color: rgba(255, 255, 255, 0.11);
   --border-subtle: rgba(255, 255, 255, 0.06);
-  --accent-cyan: #06b6d4;
-  --accent-blue: #3b82f6;
+  --accent-sandstone: #d4a373;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #2563eb;
   --accent-emerald: #10b981;
   --accent-amber: #f59e0b;
   --accent-rose: #f43f5e;
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -52,9 +53,23 @@ body {
   gap: 12px;
 }
 
-.logo-icon {
-  font-size: 26px;
-  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.18), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  color: var(--accent-sandstone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ui-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .brand-text h1 {
@@ -161,15 +176,19 @@ body {
 }
 
 .icon-btn {
-  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  padding: 6px 14px;
+  padding: 7px 12px;
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .icon-btn:hover {
@@ -211,15 +230,19 @@ body {
 }
 
 .download-pill {
-  background: linear-gradient(135deg, #0284c7, #0369a1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
   color: #fff;
   text-decoration: none;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 7px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .download-pill:hover {
@@ -826,3 +849,78 @@ body {
 
 .num { font-size: 17px; font-weight: 800; font-family: var(--font-mono); display: block; }
 .lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; }
+
+/* =========================================================================
+   OIL-UI REFINEMENTS: HERITAGE HIERARCHY, TABULAR METRICS & WIKIPEDIA CARD
+   ========================================================================= */
+.tabular-val,
+.telemetry-grid .v,
+.m-val,
+.metrics-banner .num,
+.metrics-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.split-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.panel-section h3 {
+  color: var(--accent-sandstone);
+  font-size: 11.5px;
+  letter-spacing: 0.9px;
+}
+
+.wiki-link-card {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.12), rgba(56, 189, 248, 0.08));
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.wiki-link-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-sandstone);
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.2), rgba(56, 189, 248, 0.12));
+}
+
+.wiki-link-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wiki-kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-sandstone);
+  font-weight: 600;
+}
+
+.wiki-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.wiki-arrow {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-sandstone);
+}

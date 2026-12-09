@@ -61,7 +61,6 @@ const CAMERA_PRESETS = {
 
 window.addEventListener("DOMContentLoaded", () => {
   initThree();
-  loadDefectsData();
   loadDevelopmentModel("master");
   window.addEventListener("resize", onWindowResize);
 });
@@ -189,35 +188,31 @@ function switchActiveTab(tabName) {
   currentActiveTab = tabName;
 
   // Update header tab active states
-  document.getElementById("tab-dev").classList.toggle("active", tabName === "dev");
-  document.getElementById("tab-research").classList.toggle("active", tabName === "research");
-  document.getElementById("tab-damage").classList.toggle("active", tabName === "damage");
+  const tabDev = document.getElementById("tab-dev");
+  const tabResearch = document.getElementById("tab-research");
+  if (tabDev) tabDev.classList.toggle("active", tabName === "dev");
+  if (tabResearch) tabResearch.classList.toggle("active", tabName === "research");
 
   // Update left sidebar controls visibility
-  document.getElementById("controls-dev").classList.toggle("active", tabName === "dev");
-  document.getElementById("controls-research").classList.toggle("active", tabName === "research");
-  document.getElementById("controls-damage").classList.toggle("active", tabName === "damage");
+  const ctrlDev = document.getElementById("controls-dev");
+  const ctrlResearch = document.getElementById("controls-research");
+  if (ctrlDev) ctrlDev.classList.toggle("active", tabName === "dev");
+  if (ctrlResearch) ctrlResearch.classList.toggle("active", tabName === "research");
 
   // Update HUD indicator
   const hudTag = document.getElementById("hud-active-mode");
   if (tabName === "dev") {
-    hudTag.innerText = "Mode: Realistic 3D Model (Development Twin)";
+    if (hudTag) hudTag.innerText = "Mode: Realistic 3D Model (Digital Twin)";
     defectPinsGroup.visible = false;
     closeDefectPopup();
     if (!activeModelMesh) loadDevelopmentModel(currentLod);
     else currentMeshGroup.visible = true;
     if (currentPointsMesh) currentPointsMesh.visible = false;
   } else if (tabName === "research") {
-    hudTag.innerText = "Mode: Research Results & Multi-Class Benchmarks";
+    if (hudTag) hudTag.innerText = "Mode: Research Results & Multi-Class Benchmarks";
     defectPinsGroup.visible = false;
     closeDefectPopup();
     switchResearchArtifact("mesh");
-  } else if (tabName === "damage") {
-    hudTag.innerText = "Mode: AI Damage Detection & Conservation Inspection";
-    defectPinsGroup.visible = true;
-    if (!activeModelMesh) loadDevelopmentModel(currentLod);
-    else currentMeshGroup.visible = true;
-    if (currentPointsMesh) currentPointsMesh.visible = false;
   }
 }
 
@@ -660,7 +655,8 @@ function showDefectPopup(d) {
 }
 
 function closeDefectPopup() {
-  document.getElementById("defect-popup-card").classList.add("hidden");
+  const card = document.getElementById("defect-popup-card");
+  if (card) card.classList.add("hidden");
 }
 
 function onCanvasClick(event) {
