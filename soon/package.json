@@ -2,13 +2,25 @@
   "name": "virsa3d-preserving-heritage",
   "version": "1.0.0",
   "private": true,
-  "description": "Virsa 3D — Preserving Heritage: Soon Valley 3D Digital Twin, Heritage Education, Tourism & Monetization Platform built on SSD principles.",
+  "type": "module",
+  "description": "Virsa 3D — Preserving Heritage: Salt Range 3D Digital Twin, Damage AI, Metrology, Custom 3D Generator & Lilli AI Platform.",
   "scripts": {
     "install:all": "npm.cmd install && npm.cmd --prefix server install && npm.cmd --prefix client install",
     "dev:server": "node --watch server/src/index.js",
     "dev:client": "npm.cmd --prefix client run dev",
-    "build": "npm.cmd --prefix client run build",
+    "build": "node scripts/build-all.mjs",
+    "vercel-build": "npm --prefix server install && npm --prefix client install && node scripts/build-all.mjs",
     "start": "node server/src/index.js",
     "test": "node --test server/tests/*.test.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.1.1",
+    "zod": "^3.24.2"
   }
 }

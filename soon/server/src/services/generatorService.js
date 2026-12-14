@@ -173,6 +173,13 @@ export const generatorService = {
   },
 
   startJob({ userId, title, description, maxImages = 80, files }) {
+    if (env.isVercel || !fs.existsSync(env.venvPython)) {
+      const err = new Error(
+        '3D Reconstruction Worker is unavailable in serverless mode. Run locally or connect a GPU/Python worker via VIRSA_GENERATOR_WORKER_URL.'
+      );
+      err.statusCode = 503;
+      throw err;
+    }
     if (!files || files.length === 0) {
       const err = new Error('Please upload at least 4 dataset images or a .zip archive.');
       err.statusCode = 400;

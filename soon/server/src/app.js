@@ -15,6 +15,7 @@ import monetizationRoutes from './routes/monetizationRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import generatorRoutes from './routes/generatorRoutes.js';
 import lilliRoutes from './routes/lilliRoutes.js';
+import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -48,13 +49,15 @@ export function createApp() {
   app.use('/api/generator', generatorRoutes);
   app.use('/api/lilli', lilliRoutes);
 
-  // Serve local advanced Virsa 3D 4-tab viewer (docs/) and user-generated 3D artifacts
+  // Serve local advanced Virsa 3D 4-tab viewer (dist/virsa-viewer or docs/) and generated 3D artifacts
   const rootProjectDir = path.resolve(clientDistDir, '..', '..', '..');
+  const distViewerDir = path.join(clientDistDir, 'virsa-viewer');
   const docsViewerDir = path.join(rootProjectDir, 'docs');
-  const generatedModelsDir = path.resolve(clientDistDir, '..', '..', 'server', 'data', 'generated');
+  const activeViewerDir = fs.existsSync(distViewerDir) ? distViewerDir : docsViewerDir;
+  const generatedModelsDir = env.generatedDir;
   fs.mkdirSync(generatedModelsDir, { recursive: true });
-  if (fs.existsSync(docsViewerDir)) {
-    app.use('/virsa-viewer', express.static(docsViewerDir));
+  if (fs.existsSync(activeViewerDir)) {
+    app.use('/virsa-viewer', express.static(activeViewerDir));
   }
   app.use('/generated-models', express.static(generatedModelsDir));
 
