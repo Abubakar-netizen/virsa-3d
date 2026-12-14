@@ -331,6 +331,45 @@ async function queryExternalLLMIfConfigured({ user, message, ctx, history }) {
   return null;
 }
 
+async function queryWikipediaSummary(message) {
+  const cleaned = message
+    .replace(/^(?:what\s+is|who\s+is|who\s+are|where\s+is|tell\s+me\s+about|explain|define|can\s+you\s+explain|info\s+on)\s+/i, '')
+    .replace(/[?!.]+$/g, '')
+    .trim();
+  if (cleaned.length < 3 || cleaned.split(/\s+/).length > 8) {
+    return null;
+  }
+  try {
+    const searchUrl = `https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&namespace=0&format=json&search=${encodeURIComponent(cleaned)}`;
+    const sRes = await fetch(searchUrl, {
+      headers: { 'User-Agent': 'Virsa3D-Lilli/1.0' },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!sRes.ok) return null;
+    const sJson = await sRes.json();
+    const title = sJson?.[1]?.[0];
+    if (!title) return null;
+
+    const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+    const sumRes = await fetch(sumUrl, {
+      headers: { 'User-Agent': 'Virsa3D-Lilli/1.0' },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!sumRes.ok) return null;
+    const sumJson = await sumRes.json();
+    if (!sumJson?.extract) return null;
+    return {
+      content: `**${sumJson.title}:** ${sumJson.extract}`,
+      actions: [
+        { label: 'Explore Virsa 3D Model', to: '/virsa-model' },
+        { label: 'Open 3D Generator', to: '/generate' },
+      ],
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const lilliService = {
   getHistory(userId) {
     return lilliRepository.listByUser(userId);
@@ -380,16 +419,25 @@ export const lilliService = {
 
     // 2. Trained local Virsa 3D + Live Workspace + General Knowledge Engine
     const localHit = scoreLocalTopics(clean, ctx);
-    const finalReply = localHit || {
-      content:
-        `I heard you, ${ctx.firstName}! Right now my offline heritage & technical brain covers **Virsa 3D**, **your live 3D scans (${ctx.jobs.length} saved)**, **Amb Temple**, **photogrammetry & AI/ML**, **damage inspection**, **3D metrology**, and **quick calculations**.\n\n` +
-        `Try asking specifically about any of those—or if you want open-ended ChatGPT/Gemini world Q&A across any topic, add \`GEMINI_API_KEY\` or \`OPENAI_API_KEY\` (or your GPU \`LILLI_LLM_URL\`) in \`soon/server/.env\`.`,
-      actions: [
-        { label: 'Explore Virsa 3D Model', to: '/virsa-model' },
-        { label: 'Open 3D Generator', to: '/generate' },
-        { label: 'Account Hub', to: '/' },
-      ],
-    };
+    let finalReply = localHit;
+
+    // 3. Zero-key live Wikipedia knowledge lookup for broad general questions
+    if (!finalReply) {
+      finalReply = await queryWikipediaSummary(clean);
+    }
+
+    if (!finalReply) {
+      finalReply = {
+        content:
+          `I heard you, ${ctx.firstName}! Right now I handle **Virsa 3D**, **your live 3D scans (${ctx.jobs.length} saved)**, **Amb Temple**, **photogrammetry & AI/ML**, **damage inspection**, **3D metrology**, **quick calculations**, and **encyclopedia lookups**.\n\n` +
+          `For full conversational reasoning like Gemini/ChatGPT, set \`GEMINI_API_KEY\` in \`soon/server/.env\` (or Vercel Env Vars).`,
+        actions: [
+          { label: 'Explore Virsa 3D Model', to: '/virsa-model' },
+          { label: 'Open 3D Generator', to: '/generate' },
+          { label: 'Account Hub', to: '/' },
+        ],
+      };
+    }
 
     const saved = lilliRepository.appendExchange(user.id, {
       userText: clean,

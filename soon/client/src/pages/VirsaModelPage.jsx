@@ -1,10 +1,19 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Globe, Maximize2, ShieldAlert, Ruler, Cpu } from 'lucide-react';
 
 export default function VirsaModelPage() {
   const [sourceMode, setSourceMode] = useState('local'); // 'local' (/virsa-viewer/) | 'github'
   const iframeRef = useRef(null);
+
+  // Verify bundled /virsa-viewer/ (with all 24 damage crop images) is reachable; fallback cleanly to GitHub Pages
+  useEffect(() => {
+    fetch('/virsa-viewer/api/damage/inspection.json', { method: 'HEAD' })
+      .then((res) => {
+        if (!res.ok) setSourceMode('github');
+      })
+      .catch(() => setSourceMode('github'));
+  }, []);
   const iframeUrl =
     sourceMode === 'local'
       ? '/virsa-viewer/'
