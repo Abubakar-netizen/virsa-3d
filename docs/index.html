@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Virsa3D — Amb Hindu Shahi Temple 3D Digital Twin | Virsa3D Team</title>
-  <link rel="stylesheet" href="style.css?v=20261209_oilui">
+  <link rel="stylesheet" href="style.css?v=20261214">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,6 +50,16 @@
           <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
           <span>Research Results</span>
           <span class="tab-badge res">Benchmarks</span>
+        </button>
+        <button id="tab-damage" class="main-tab" role="tab" aria-selected="false" onclick="switchActiveTab('damage')">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>AI Damage Detection</span>
+          <span class="tab-badge dam">YOLOE</span>
+        </button>
+        <button id="tab-measure" class="main-tab" role="tab" aria-selected="false" onclick="switchActiveTab('measure')">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          <span>3D Measurement</span>
+          <span class="tab-badge mea">Metrology</span>
         </button>
       </div>
     </div>
@@ -209,6 +219,147 @@
         </div>
       </div>
 
+      <!-- ==================== TAB 3: AI DAMAGE DETECTION CONTROLS ==================== -->
+      <div id="controls-damage" class="tab-controls-group">
+        <div class="panel-section">
+          <h3>AI Structural Health Diagnostic</h3>
+          <div class="health-gauge-box">
+            <div class="health-score-circle" id="health-score-circle">
+              <span class="score-num" id="health-score-num">--</span>
+              <span class="score-denom">/100</span>
+            </div>
+            <div class="health-meta">
+              <div class="status-badge stable" id="health-status-badge">Loading AI Audit...</div>
+              <div class="sub-text" id="health-anomaly-count">-- Anomalies Detected</div>
+              <div class="sub-text ai-badge-sub" id="health-ai-model">YOLOE-11s-seg + 3D Fusion</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Red 3D Damage Overlay</h3>
+          <p class="section-desc">Click any red damaged area directly on the 3D temple to inspect type, portion &amp; severity:</p>
+          <div class="layer-toggles">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-damage-overlay" checked onchange="toggleDamageOverlay(this.checked)">
+              <span class="color-dot dot-structure"></span>
+              <span class="layer-label">Red Surface Damage Highlight</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-damage-pins" checked onchange="toggleDamagePins(this.checked)">
+              <span class="color-dot dot-pin"></span>
+              <span class="layer-label">3D Interactive Hotspot Pins</span>
+            </label>
+          </div>
+          <div class="pill-selector sev-filter-row">
+            <button class="pill-btn active" id="sev-filter-all" onclick="filterDefectsBySeverity('all')">All</button>
+            <button class="pill-btn" id="sev-filter-critical" onclick="filterDefectsBySeverity('Critical')">Critical</button>
+            <button class="pill-btn" id="sev-filter-moderate" onclick="filterDefectsBySeverity('Moderate')">Moderate</button>
+            <button class="pill-btn" id="sev-filter-minor" onclick="filterDefectsBySeverity('Minor')">Minor</button>
+          </div>
+          <div class="preset-grid" style="margin-top:8px;">
+            <button class="action-btn secondary preset-btn" onclick="focusDamageTemple('main')">Main Temple</button>
+            <button class="action-btn secondary preset-btn" onclick="focusDamageTemple('west')">West Shrine</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>AI-Detected Defect Ledger</h3>
+          <p class="section-desc">Click any anomaly below or click its red 3D area on the temple:</p>
+          <div class="defect-list" id="defect-list-container"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Conservation Recommendations</h3>
+          <div class="conservation-box" id="active-defect-details">
+            <p class="hint-text">Click a red damaged area on the 3D temple or select an anomaly from the ledger above.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: 3D MEASUREMENT CONTROLS ==================== -->
+      <div id="controls-measure" class="tab-controls-group">
+        <div class="panel-section">
+          <h3>Calibrated 3D Metrology</h3>
+          <div class="calib-banner">
+            <div><strong>Scale:</strong> 1:1 SI Meters</div>
+            <div><strong>GSD:</strong> 2.10 mm/px</div>
+            <div><strong>LoD95:</strong> ±2.84 cm</div>
+          </div>
+          <div class="gps-audit-pill" id="measure-gps-audit">
+            WGS84 GPS Audit: Verifying...
+          </div>
+          <p class="section-desc" style="margin-top:8px;">Click points directly on the 3D temple mesh to measure true real-world distances:</p>
+          <div class="pill-selector">
+            <button class="pill-btn active" id="btn-m-mode-p2p" onclick="setMeasureMode('point_to_point')">2-Point Length</button>
+            <button class="pill-btn" id="btn-m-mode-poly" onclick="setMeasureMode('polyline')">Polyline</button>
+            <button class="pill-btn" id="btn-m-mode-area" onclick="setMeasureMode('polygon')">Polygon Area</button>
+          </div>
+          <div class="control-row" style="margin-top:10px;">
+            <label for="select-measure-unit">Display Units</label>
+            <select id="select-measure-unit" onchange="changeMeasureUnit(this.value)" class="custom-select">
+              <option value="m" selected>Meters (m)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="mm">Millimeters (mm)</option>
+              <option value="ft">Feet &amp; Inches (ft)</option>
+            </select>
+          </div>
+          <div class="layer-toggles">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-vertex-snap" checked onchange="toggleVertexSnap(this.checked)">
+              <span class="color-dot dot-measure"></span>
+              <span class="layer-label">Snap to Exact Mesh Vertex</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-hv-guides" checked onchange="toggleHvGuides(this.checked)">
+              <span class="color-dot dot-guide"></span>
+              <span class="layer-label">Show ΔXY / ΔZ Guides</span>
+            </label>
+          </div>
+          <div class="preset-grid" style="margin-top:8px;">
+            <button class="action-btn secondary preset-btn" onclick="undoLastMeasurePoint()">Undo Point</button>
+            <button class="action-btn preset-btn" onclick="finishActiveMeasurement()">Finish / Save</button>
+            <button class="action-btn secondary preset-btn" onclick="clearAllMeasurements()">Clear All</button>
+            <button class="action-btn secondary preset-btn" onclick="exportMeasurementsCsv()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Active Measurement Readout</h3>
+          <div class="measure-live-box" id="measure-live-box">
+            <div class="m-readout-main" id="measure-live-length">Click Point 1 on Temple</div>
+            <div class="m-readout-grid">
+              <div><span class="k">ΔXY (Horiz):</span> <span id="measure-live-xy" class="v">--</span></div>
+              <div><span class="k">ΔZ (Height):</span> <span id="measure-live-dz" class="v">--</span></div>
+              <div><span class="k">Slope:</span> <span id="measure-live-slope" class="v">--</span></div>
+              <div><span class="k">Precision:</span> <span id="measure-live-unc" class="v">±2.84 cm</span></div>
+            </div>
+            <div class="m-cursor-coords" id="measure-cursor-coords">Hover over 3D temple to inspect coordinates...</div>
+            <button class="action-btn secondary" id="btn-verify-measure" style="width:100%; margin-top:8px; font-size:11px;" onclick="verifyActiveMeasurement()">Verify Actual Length (GPS + Cameras)</button>
+            <div class="verify-result-box hidden" id="measure-verify-result"></div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>AI Auto-Measured Components (YOLOE)</h3>
+          <p class="section-desc">YOLOE-11s-seg 3D structural segmentation &amp; verified dimensions:</p>
+          <div class="defect-list" id="measurement-ai-container"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Verified Temple Benchmarks</h3>
+          <p class="section-desc">Plot &amp; verify ground-truth architectural spans:</p>
+          <div class="defect-list" id="measurement-benchmarks-container"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Saved Researcher Measurements</h3>
+          <div class="defect-list" id="measurement-list-container">
+            <p class="hint-text">No saved measurements yet. Click two points on the temple to measure.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Telemetry Footer Section -->
       <div class="panel-section stats-section">
         <h3>Scene Telemetry</h3>
@@ -236,6 +387,36 @@
         <div class="hud-item">Right Click: <strong>Pan</strong></div>
         <div class="hud-item">Scroll: <strong>Zoom</strong></div>
         <div class="hud-item mode-tag" id="hud-active-mode">Mode: Original Master 3D Model</div>
+      </div>
+
+      <!-- Live 3D Measurement Floating Badge -->
+      <div id="measure-canvas-pill" class="measure-canvas-pill hidden">
+        <span id="measure-pill-text">Measure Mode: Click Point 1 on 3D Temple</span>
+      </div>
+
+      <!-- Damage Inspection Card Overlay (Shown when red damaged area or pin is clicked) -->
+      <div id="defect-popup-card" class="defect-popup-card hidden">
+        <div class="popup-header">
+          <div class="popup-tags-left">
+            <span class="popup-tag" id="pop-severity">Critical</span>
+            <span class="popup-score-pill" id="pop-score">89/100</span>
+          </div>
+          <button class="popup-close" onclick="closeDefectPopup()">×</button>
+        </div>
+        <h4 id="pop-title">Defect Title</h4>
+        <p class="pop-loc" id="pop-location">Temple Portion: Shikhara Summit</p>
+        <div class="pop-body">
+          <div><strong>Damage Type:</strong> <span id="pop-type">--</span></div>
+          <div><strong>AI Confidence:</strong> <span id="pop-confidence">--</span></div>
+          <div><strong>Dimensions &amp; Area:</strong> <span id="pop-dimensions">--</span></div>
+          <div><strong>Probable Cause:</strong> <span id="pop-cause">--</span></div>
+          <div class="pop-action"><strong>Conservation Action:</strong> <span id="pop-action">--</span></div>
+        </div>
+        <div id="pop-evidence-wrap" class="pop-evidence-wrap hidden">
+          <img id="pop-evidence-img" alt="UAV Drone Evidence Crop">
+          <span class="evidence-caption">Calibrated 48.8 MP UAV Evidence Crop</span>
+        </div>
+        <button class="action-btn pop-zoom-btn" onclick="focusCameraOnActiveDefect()">Zoom Camera to Damaged Area</button>
       </div>
     </main>
 
@@ -384,6 +565,7 @@
     </aside>
   </div>
 
-  <script src="app.js?v=20261209_oilui"></script>
+  <script src="measurement.js?v=20261214"></script>
+  <script src="app.js?v=20261214"></script>
 </body>
 </html>

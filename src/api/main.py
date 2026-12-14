@@ -11,10 +11,12 @@ Serves:
 import os
 import json
 from pathlib import Path
+from typing import List, Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 app = FastAPI(
     title="Virsa3D Digital Heritage & AI Conservation API",
@@ -151,72 +153,170 @@ def get_research_metrics():
 
 @app.get("/api/damage/inspection")
 def get_damage_inspection():
-    """Returns architectural damage anomalies detected on the 3D temple mesh."""
+    """Returns AI-detected architectural damage anomalies on the 3D temple mesh."""
+    inspection_file = WEB_DIR / "api" / "damage" / "inspection.json"
+    if inspection_file.exists():
+        with open(inspection_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(status_code=404, detail="Damage inspection report not yet generated")
+
+
+@app.get("/api/damage/overlay")
+def get_damage_overlay():
+    """Serves the conforming red 3D damage overlay GLB mesh."""
+    overlay_file = STATIC_DIR / "damage_overlay.glb"
+    if not overlay_file.exists():
+        raise HTTPException(status_code=404, detail="Damage overlay GLB not found")
+    return FileResponse(
+        path=str(overlay_file),
+        filename="damage_overlay.glb",
+        media_type="model/gltf-binary",
+    )
+
+
+@app.get("/api/damage/taxonomy")
+def get_damage_taxonomy():
+    """Returns supported AI damage classification taxonomy and severity definitions."""
+    from src.damage_detection.taxonomy import DAMAGE_TAXONOMY
     return {
-        "site": "Amb Hindu Shahi Temple",
-        "health_score": 78,
-        "structural_status": "Stable with Localized Vulnerabilities",
-        "conservation_priority": "Immediate Joint Stabilization & Lintel Grouting",
-        "last_survey_date": "2026-11-15",
-        "total_anomalies_logged": 5,
-        "defects": [
-            {
-                "id": "DEF-01",
-                "title": "Collapsed Lantern / Amalaka Summit",
-                "category": "Structural Void / Superstructure Failure",
-                "severity": "Critical",
-                "location_description": "Shikhara Tower Apex (Z = +13.5m)",
-                "coordinates": {"x": 0.0, "y": 0.2, "z": 6.8},
-                "dimensions": "Diameter ~2.4m, Depth ~1.1m",
-                "probable_cause": "Historical seismic shaking combined with missing tie timbers",
-                "conservation_action": "Install weather-resistant titanium internal tie anchors and non-invasive protective cap"
-            },
-            {
-                "id": "DEF-02",
-                "title": "Fractured Portico Entrance Lintel",
-                "category": "Masonry Shear Crack",
-                "severity": "Critical",
-                "location_description": "Main Sanctum Entrance Beam",
-                "coordinates": {"x": -0.85, "y": -2.4, "z": 0.95},
-                "dimensions": "Length ~1.45m, Width 3-8mm",
-                "probable_cause": "Differential overburden load from upper pediment pedimentation",
-                "conservation_action": "Hydraulic lime micro-grouting and external carbon-fiber rod reinforcement"
-            },
-            {
-                "id": "DEF-03",
-                "title": "Western Plinth Salt Sub-efflorescence & Spalling",
-                "category": "Material Deterioration / Spalling",
-                "severity": "Moderate",
-                "location_description": "Basal Plinth Molding (Western Facade)",
-                "coordinates": {"x": -2.8, "y": -0.5, "z": -1.8},
-                "dimensions": "Surface area ~3.2 sq. meters, Relief loss 15-40mm",
-                "probable_cause": "Capillary groundwater rise carrying Salt Range halite minerals",
-                "conservation_action": "Cellulose poultice desalination followed by sacrificial lime rendering"
-            },
-            {
-                "id": "DEF-04",
-                "title": "North-East Facade Joint Leaching & Mortar Loss",
-                "category": "Joint Erosion / Mortar Depletion",
-                "severity": "Moderate",
-                "location_description": "Upper Shikhara Horizontal Masonry Courses",
-                "coordinates": {"x": 1.9, "y": 1.4, "z": 4.1},
-                "dimensions": "Depth of open joints: 40-90mm",
-                "probable_cause": "Intense seasonal monsoon rainwater washing through dry ashlar joints",
-                "conservation_action": "Deep pointing with natural hydraulic lime (NHL 3.5) mortar"
-            },
-            {
-                "id": "DEF-05",
-                "title": "Bio-Crust & Lichen Colonization",
-                "category": "Biological Growth",
-                "severity": "Minor",
-                "location_description": "Shaded Northern Pilaster Recesses",
-                "coordinates": {"x": 0.4, "y": 2.6, "z": 2.2},
-                "dimensions": "Area ~4.5 sq. meters",
-                "probable_cause": "High relative humidity in shaded vertical flutes during winter",
-                "conservation_action": "Biocidal wash (quaternary ammonium compound) with soft bristle brush"
-            }
-        ]
+        key: {
+            "damage_type": cat.damage_type,
+            "default_severity": cat.default_severity.value,
+            "severity_weight": cat.severity_weight,
+            "overlay_rgb": list(cat.overlay_rgb),
+            "probable_cause": cat.probable_cause,
+            "conservation_action": cat.conservation_action,
+        }
+        for key, cat in DAMAGE_TAXONOMY.items()
     }
+
+
+@app.post("/api/damage/detect")
+def run_live_damage_detection(image_name: str = "t1-fullfront.jpeg", conf: float = 0.14):
+    """Runs live YOLOE + spectral stone damage detection on a drone image."""
+    from src.damage_detection.yolo_detector import YoloDamageDetector
+    candidate = BASE_DIR / "data" / image_name
+    if not candidate.exists():
+        candidate = BASE_DIR / "data" / "processed" / "images" / image_name
+    if not candidate.exists():
+        raise HTTPException(status_code=404, detail=f"Image '{image_name}' not found in data/")
+
+    detector = YoloDamageDetector(conf_threshold=conf, working_max_dim=1440, use_tiling=True)
+    dets, (w, h) = detector.detect_image(str(candidate), include_spectral=True)
+    return {
+        "image": candidate.name,
+        "working_size": {"width": w, "height": h},
+        "detections_count": len(dets),
+        "detections": [
+            {
+                "category_key": d.category_key,
+                "damage_type": d.damage_type,
+                "raw_label": d.raw_label,
+                "confidence": round(d.confidence, 3),
+                "bbox_xyxy": [round(v, 1) for v in d.bbox_xyxy],
+                "source": d.source,
+            }
+            for d in dets
+        ],
+    }
+
+class MeasurementRequest(BaseModel):
+    points: List[List[float]] = Field(..., min_length=2, description="List of [x, y, z] 3D points in Three.js world space")
+    mode: Literal["point_to_point", "polyline", "polygon"] = "polyline"
+    snap_to_vertex: bool = False
+
+
+_METROLOGY_ENGINE = None
+_MEASUREMENT_VERIFIER = None
+
+
+def _get_metrology_engine():
+    global _METROLOGY_ENGINE
+    if _METROLOGY_ENGINE is None:
+        from src.measurement.metrology import MetrologyEngine
+        mesh_file = STATIC_DIR / "amb_temple_web.glb"
+        _METROLOGY_ENGINE = MetrologyEngine(mesh_path=str(mesh_file) if mesh_file.exists() else None)
+    return _METROLOGY_ENGINE
+
+
+def _get_measurement_verifier():
+    global _MEASUREMENT_VERIFIER
+    if _MEASUREMENT_VERIFIER is None:
+        from src.measurement.verifier import MeasurementVerifier
+        _MEASUREMENT_VERIFIER = MeasurementVerifier(
+            sparse_dir=str(BASE_DIR / "stage_1_photogrammetry" / "aligned_cameras" / "sparse" / "0"),
+            data_dir=str(BASE_DIR / "data"),
+        )
+    return _MEASUREMENT_VERIFIER
+
+
+@app.get("/api/measurement/calibration")
+def get_measurement_calibration():
+    """Returns verified 1:1 SI metric scale calibration and photogrammetric uncertainty."""
+    from dataclasses import asdict
+    from src.measurement.metrology import ScaleCalibration
+    return asdict(ScaleCalibration())
+
+
+@app.get("/api/measurement/benchmarks")
+def get_measurement_benchmarks():
+    """Returns precomputed verified architectural dimensions of the temple complex."""
+    bench_file = WEB_DIR / "api" / "measurement" / "benchmarks.json"
+    if bench_file.exists():
+        with open(bench_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return _get_metrology_engine().generate_architectural_benchmarks()
+
+
+@app.get("/api/measurement/ai-components")
+def get_ai_measurement_components():
+    """Returns YOLOE-11s-seg AI-segmented temple architectural component measurements."""
+    ai_file = WEB_DIR / "api" / "measurement" / "ai_measurements.json"
+    if ai_file.exists():
+        with open(ai_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(status_code=404, detail="AI measurement catalog not yet generated")
+
+
+@app.get("/api/measurement/gps-audit")
+def get_measurement_gps_audit():
+    """Returns real DJI EXIF WGS84 GPS vs 3D model baseline scale verification."""
+    return _get_measurement_verifier().verify_geodetic_gps_scale()
+
+
+@app.post("/api/measurement/compute")
+def compute_measurement(req: MeasurementRequest):
+    """Computes exact 3D Euclidean length, horizontal/vertical deltas, slope, and polygon area."""
+    for pt in req.points:
+        if len(pt) != 3:
+            raise HTTPException(status_code=422, detail="Each 3D point must contain exactly 3 coordinates [x, y, z].")
+    engine = _get_metrology_engine()
+    res = engine.measure_points(req.points, mode=req.mode, snap_to_vertex=req.snap_to_vertex)
+    return res.to_dict()
+
+
+@app.post("/api/measurement/verify")
+def verify_measurement_photogrammetry(req: MeasurementRequest):
+    """
+    Independently verifies a 3D measurement against calibrated 48.8 MP DJI FC8482
+    multi-view camera projections and WGS84 GPS baseline scale.
+    """
+    for pt in req.points:
+        if len(pt) != 3:
+            raise HTTPException(status_code=422, detail="Each 3D point must contain exactly 3 coordinates [x, y, z].")
+    engine = _get_metrology_engine()
+    verifier = _get_measurement_verifier()
+    res = engine.measure_points(req.points, mode=req.mode, snap_to_vertex=req.snap_to_vertex)
+    p1_col = res.points_colmap[0]
+    p2_col = res.points_colmap[-1]
+    seg_verify = verifier.verify_segment_photogrammetry(p1_col, p2_col)
+    gps_audit = verifier.verify_geodetic_gps_scale()
+    return {
+        "measurement": res.to_dict(),
+        "photogrammetric_verification": seg_verify,
+        "gps_scale_verification": gps_audit,
+    }
+
 
 @app.get("/api/models/{model_name}")
 def get_model(model_name: str):

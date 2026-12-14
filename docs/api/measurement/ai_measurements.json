@@ -1,0 +1,585 @@
+{
+  "site": "Amb Hindu Shahi Temple Complex",
+  "ai_model": "YOLOE-11s-seg (MobileCLIP) + Multi-View Photogrammetric Verifier",
+  "views_analyzed": 10,
+  "gps_scale_verification": {
+    "verified": true,
+    "datum": "WGS 84 / Local Tangent ENU",
+    "matched_cameras": 127,
+    "baseline_pairs_tested": 4593,
+    "median_scale_ratio": 1.0164,
+    "mean_scale_ratio": 1.0193,
+    "scale_std": 0.0262,
+    "gps_span_m": [
+      121.38,
+      41.82
+    ],
+    "model_camera_span_m": [
+      120.12,
+      40.19
+    ],
+    "historical_height_benchmark_m": 13.5
+  },
+  "ai_components": [
+    {
+      "id": "AI-01",
+      "name": "Main Temple Shikhara Superstructure (AI Segmented)",
+      "component_key": "shikhara_tower",
+      "ai_model": "YOLOE-11s-seg (MobileCLIP) + Z-Buffer 3D Lifting",
+      "confidence": 0.92,
+      "supporting_views": 4,
+      "bbox_dimensions_m": {
+        "width_x_m": 11.755,
+        "depth_y_m": 10.824,
+        "height_z_m": 12.708
+      },
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            50.4721,
+            -1.022,
+            12.0662
+          ],
+          [
+            45.1289,
+            -2.5361,
+            24.7741
+          ]
+        ],
+        "points_colmap": [
+          [
+            79.8151,
+            1.1324,
+            807.2008
+          ],
+          [
+            74.4718,
+            -0.3816,
+            819.9087
+          ]
+        ],
+        "total_length_3d_m": 13.8684,
+        "horizontal_span_m": 5.5536,
+        "vertical_delta_m": 12.7079,
+        "overall_slope_deg": 66.39,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              50.4721,
+              -1.022,
+              12.0662
+            ],
+            "end_threejs": [
+              45.1289,
+              -2.5361,
+              24.7741
+            ],
+            "length_3d_m": 13.8684,
+            "horizontal_xy_m": 5.5536,
+            "vertical_dz_m": 12.7079,
+            "slope_deg": 66.39
+          }
+        ]
+      },
+      "photogrammetric_verification": {
+        "mesh_length_3d_m": 13.8684,
+        "confirming_cameras_total": 41,
+        "top_camera_checks": [
+          {
+            "camera": "t1_r13_104.jpg",
+            "camera_distance_m": 21.42,
+            "orthogonality": 0.999,
+            "pixel_span_px": 3953.4,
+            "local_gsd_mm_px": 3.56,
+            "triangulated_length_m": 13.8684,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_r14_105.jpg",
+            "camera_distance_m": 21.08,
+            "orthogonality": 0.995,
+            "pixel_span_px": 3949.9,
+            "local_gsd_mm_px": 3.52,
+            "triangulated_length_m": 13.8684,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_r12_103.jpg",
+            "camera_distance_m": 21.89,
+            "orthogonality": 0.99,
+            "pixel_span_px": 3840.7,
+            "local_gsd_mm_px": 3.64,
+            "triangulated_length_m": 13.8684,
+            "residual_mm": 0.0
+          }
+        ],
+        "verified_photogrammetric": true
+      },
+      "camera_view": {
+        "pos": [
+          38.0,
+          -15.5,
+          22.0
+        ],
+        "target": [
+          46.2,
+          -1.8,
+          18.8
+        ]
+      }
+    },
+    {
+      "id": "AI-02",
+      "name": "Trifoliate Sanctum Portico & Entrance Lintel",
+      "component_key": "portico_arch",
+      "ai_model": "YOLOE-11s-seg (MobileCLIP) + Z-Buffer 3D Lifting",
+      "confidence": 0.82,
+      "supporting_views": 2,
+      "bbox_dimensions_m": {
+        "width_x_m": 3.593,
+        "depth_y_m": 5.195,
+        "height_z_m": 8.189
+      },
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            40.8575,
+            -2.3514,
+            11.8716
+          ],
+          [
+            42.3711,
+            -3.138,
+            20.0611
+          ]
+        ],
+        "points_colmap": [
+          [
+            70.2004,
+            -0.197,
+            807.0062
+          ],
+          [
+            71.714,
+            -0.9836,
+            815.1956
+          ]
+        ],
+        "total_length_3d_m": 8.3652,
+        "horizontal_span_m": 1.7058,
+        "vertical_delta_m": 8.1894,
+        "overall_slope_deg": 78.23,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              40.8575,
+              -2.3514,
+              11.8716
+            ],
+            "end_threejs": [
+              42.3711,
+              -3.138,
+              20.0611
+            ],
+            "length_3d_m": 8.3652,
+            "horizontal_xy_m": 1.7058,
+            "vertical_dz_m": 8.1894,
+            "slope_deg": 78.23
+          }
+        ]
+      },
+      "photogrammetric_verification": {
+        "mesh_length_3d_m": 8.3652,
+        "confirming_cameras_total": 69,
+        "top_camera_checks": [
+          {
+            "camera": "t1_r1_92.jpg",
+            "camera_distance_m": 10.13,
+            "orthogonality": 1.0,
+            "pixel_span_px": 5294.1,
+            "local_gsd_mm_px": 1.58,
+            "triangulated_length_m": 8.3652,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_r2_93.jpg",
+            "camera_distance_m": 10.82,
+            "orthogonality": 1.0,
+            "pixel_span_px": 5046.3,
+            "local_gsd_mm_px": 1.66,
+            "triangulated_length_m": 8.3652,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_r3_94.jpg",
+            "camera_distance_m": 11.19,
+            "orthogonality": 1.0,
+            "pixel_span_px": 4843.3,
+            "local_gsd_mm_px": 1.73,
+            "triangulated_length_m": 8.3652,
+            "residual_mm": 0.0
+          }
+        ],
+        "verified_photogrammetric": true
+      },
+      "camera_view": {
+        "pos": [
+          35.5,
+          -2.2,
+          16.5
+        ],
+        "target": [
+          43.2,
+          -2.0,
+          15.8
+        ]
+      }
+    },
+    {
+      "id": "AI-03",
+      "name": "West Portico Entrance Pillar Span",
+      "component_key": "portico_pillar",
+      "ai_model": "YOLOE-11s-seg (MobileCLIP) + Z-Buffer 3D Lifting",
+      "confidence": 0.77,
+      "supporting_views": 1,
+      "bbox_dimensions_m": {
+        "width_x_m": 4.204,
+        "depth_y_m": 7.198,
+        "height_z_m": 7.496
+      },
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            42.3717,
+            -5.5552,
+            15.5577
+          ],
+          [
+            41.5202,
+            1.4172,
+            15.7671
+          ]
+        ],
+        "points_colmap": [
+          [
+            71.7146,
+            -3.4007,
+            810.6922
+          ],
+          [
+            70.8632,
+            3.5717,
+            810.9017
+          ]
+        ],
+        "total_length_3d_m": 7.0273,
+        "horizontal_span_m": 7.0242,
+        "vertical_delta_m": 0.2094,
+        "overall_slope_deg": 1.71,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              42.3717,
+              -5.5552,
+              15.5577
+            ],
+            "end_threejs": [
+              41.5202,
+              1.4172,
+              15.7671
+            ],
+            "length_3d_m": 7.0273,
+            "horizontal_xy_m": 7.0242,
+            "vertical_dz_m": 0.2094,
+            "slope_deg": 1.71
+          }
+        ]
+      },
+      "photogrammetric_verification": {
+        "mesh_length_3d_m": 7.0273,
+        "confirming_cameras_total": 63,
+        "top_camera_checks": [
+          {
+            "camera": "t1_f6_37.jpg",
+            "camera_distance_m": 10.11,
+            "orthogonality": 1.0,
+            "pixel_span_px": 4106.8,
+            "local_gsd_mm_px": 1.71,
+            "triangulated_length_m": 7.0273,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_lt5_85.jpg",
+            "camera_distance_m": 16.55,
+            "orthogonality": 1.0,
+            "pixel_span_px": 2728.1,
+            "local_gsd_mm_px": 2.64,
+            "triangulated_length_m": 7.0273,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_b14_20.jpg",
+            "camera_distance_m": 22.24,
+            "orthogonality": 1.0,
+            "pixel_span_px": 1899.4,
+            "local_gsd_mm_px": 3.73,
+            "triangulated_length_m": 7.0273,
+            "residual_mm": 0.0
+          }
+        ],
+        "verified_photogrammetric": true
+      },
+      "camera_view": {
+        "pos": [
+          35.0,
+          -2.0,
+          17.0
+        ],
+        "target": [
+          42.6,
+          -2.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": "AI-04",
+      "name": "Main Temple Basal Plinth & Terrace Platform",
+      "component_key": "plinth_terrace",
+      "ai_model": "YOLOE-11s-seg (MobileCLIP) + Z-Buffer 3D Lifting",
+      "confidence": 0.77,
+      "supporting_views": 1,
+      "bbox_dimensions_m": {
+        "width_x_m": 11.132,
+        "depth_y_m": 10.702,
+        "height_z_m": 3.445
+      },
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            44.7825,
+            -7.6519,
+            10.6881
+          ],
+          [
+            44.8218,
+            2.7912,
+            11.3311
+          ]
+        ],
+        "points_colmap": [
+          [
+            74.1255,
+            -5.4974,
+            805.8226
+          ],
+          [
+            74.1648,
+            4.9457,
+            806.4657
+          ]
+        ],
+        "total_length_3d_m": 10.463,
+        "horizontal_span_m": 10.4432,
+        "vertical_delta_m": 0.643,
+        "overall_slope_deg": 3.52,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              44.7825,
+              -7.6519,
+              10.6881
+            ],
+            "end_threejs": [
+              44.8218,
+              2.7912,
+              11.3311
+            ],
+            "length_3d_m": 10.463,
+            "horizontal_xy_m": 10.4432,
+            "vertical_dz_m": 0.643,
+            "slope_deg": 3.52
+          }
+        ]
+      },
+      "photogrammetric_verification": {
+        "mesh_length_3d_m": 10.463,
+        "confirming_cameras_total": 41,
+        "top_camera_checks": [
+          {
+            "camera": "t1_f5_35.jpg",
+            "camera_distance_m": 14.76,
+            "orthogonality": 1.0,
+            "pixel_span_px": 4309.5,
+            "local_gsd_mm_px": 2.43,
+            "triangulated_length_m": 10.463,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_b11_17.jpg",
+            "camera_distance_m": 20.32,
+            "orthogonality": 1.0,
+            "pixel_span_px": 3153.5,
+            "local_gsd_mm_px": 3.32,
+            "triangulated_length_m": 10.463,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t1_f10_45.jpg",
+            "camera_distance_m": 23.22,
+            "orthogonality": 1.0,
+            "pixel_span_px": 2685.3,
+            "local_gsd_mm_px": 3.89,
+            "triangulated_length_m": 10.463,
+            "residual_mm": 0.0
+          }
+        ],
+        "verified_photogrammetric": true
+      },
+      "camera_view": {
+        "pos": [
+          30.0,
+          -13.0,
+          25.0
+        ],
+        "target": [
+          46.5,
+          -1.8,
+          12.0
+        ]
+      }
+    },
+    {
+      "id": "AI-05",
+      "name": "West Shrine (Temple 2) Superstructure",
+      "component_key": "shikhara_tower",
+      "ai_model": "YOLOE-11s-seg (MobileCLIP) + Z-Buffer 3D Lifting",
+      "confidence": 0.87,
+      "supporting_views": 3,
+      "bbox_dimensions_m": {
+        "width_x_m": 10.752,
+        "depth_y_m": 10.59,
+        "height_z_m": 9.965
+      },
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            -39.2943,
+            1.6874,
+            20.5274
+          ],
+          [
+            -45.1907,
+            0.3988,
+            30.4923
+          ]
+        ],
+        "points_colmap": [
+          [
+            -9.9513,
+            3.8418,
+            815.662
+          ],
+          [
+            -15.8477,
+            2.5532,
+            825.6269
+          ]
+        ],
+        "total_length_3d_m": 11.6502,
+        "horizontal_span_m": 6.0356,
+        "vertical_delta_m": 9.9649,
+        "overall_slope_deg": 58.8,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              -39.2943,
+              1.6874,
+              20.5274
+            ],
+            "end_threejs": [
+              -45.1907,
+              0.3988,
+              30.4923
+            ],
+            "length_3d_m": 11.6502,
+            "horizontal_xy_m": 6.0356,
+            "vertical_dz_m": 9.9649,
+            "slope_deg": 58.8
+          }
+        ]
+      },
+      "photogrammetric_verification": {
+        "mesh_length_3d_m": 11.6502,
+        "confirming_cameras_total": 11,
+        "top_camera_checks": [
+          {
+            "camera": "t2-r3_137.jpg",
+            "camera_distance_m": 13.8,
+            "orthogonality": 0.977,
+            "pixel_span_px": 4957.0,
+            "local_gsd_mm_px": 2.33,
+            "triangulated_length_m": 11.6502,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t2-r4_138.jpg",
+            "camera_distance_m": 13.39,
+            "orthogonality": 0.955,
+            "pixel_span_px": 4976.7,
+            "local_gsd_mm_px": 2.26,
+            "triangulated_length_m": 11.6502,
+            "residual_mm": 0.0
+          },
+          {
+            "camera": "t2-r6_140.jpg",
+            "camera_distance_m": 12.7,
+            "orthogonality": 0.954,
+            "pixel_span_px": 5283.9,
+            "local_gsd_mm_px": 2.13,
+            "triangulated_length_m": 11.6502,
+            "residual_mm": 0.0
+          }
+        ],
+        "verified_photogrammetric": true
+      },
+      "camera_view": {
+        "pos": [
+          -33.0,
+          -12.0,
+          26.0
+        ],
+        "target": [
+          -44.5,
+          0.2,
+          22.8
+        ]
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 let scene, camera, renderer, controls;
 let currentMeshGroup = new THREE.Group();
 let defectPinsGroup = new THREE.Group();
+let damageOverlayGroup = new THREE.Group();
 let currentActiveTab = "dev";
 let currentTextureMode = "texture"; // "texture", "clay", "wireframe"
 let currentLod = "master"; // "master" (Original 2.92M faces) or "fast" (300k faces)
@@ -17,6 +18,18 @@ let currentPointsMesh = null;
 let autoRotate = false;
 let raycaster, mouse;
 let defectsData = [];
+let damageInspectionMeta = null;
+let damageOverlayMeshes = new Map(); // defectId -> THREE.Mesh
+let showDamageOverlay = true;
+let showDamagePins = true;
+let activeSeverityFilter = "all";
+let selectedDefectId = null;
+let hoveredDefectId = null;
+let pointerDownPos = { x: 0, y: 0 };
+let modelTransformReady = false;
+let modelAlignmentPos = new THREE.Vector3();
+let cameraAnimState = null;
+let selectedOutlineMesh = null;
 
 // Realistic sandstone material caches
 let originalMaterials = new Map();
@@ -61,6 +74,7 @@ const CAMERA_PRESETS = {
 
 window.addEventListener("DOMContentLoaded", () => {
   initThree();
+  loadDefectsData();
   loadDevelopmentModel("master");
   window.addEventListener("resize", onWindowResize);
 });
@@ -76,7 +90,10 @@ function initThree() {
   scene.fog = new THREE.FogExp2(0x0a0f1d, 0.008);
 
   scene.add(currentMeshGroup);
+  scene.add(damageOverlayGroup);
   scene.add(defectPinsGroup);
+  damageOverlayGroup.visible = false;
+  defectPinsGroup.visible = false;
 
   // Camera setup
   camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
@@ -100,9 +117,10 @@ function initThree() {
   controls.dampingFactor = 0.06;
   controls.screenSpacePanning = true;
   controls.maxDistance = 120;
-  controls.minDistance = 1.5;
+  controls.minDistance = 0.6;
   controls.maxPolarAngle = Math.PI / 2 + 0.05; // Prevent camera from going beneath ground
   controls.target.set(0, 0, 3.5);
+  controls.addEventListener("start", () => { cameraAnimState = null; });
 
   // Setup Natural Lighting Rig
   setupLighting();
@@ -120,10 +138,18 @@ function initThree() {
     wireframe: true
   });
 
-  // Raycaster for clicking defect pins
+  // Raycaster for clicking red damaged areas and defect pins
   raycaster = new THREE.Raycaster();
   mouse = new THREE.Vector2();
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    pointerDownPos = { x: e.clientX, y: e.clientY };
+  }, false);
+  renderer.domElement.addEventListener("pointermove", onCanvasPointerMove, false);
   renderer.domElement.addEventListener("click", onCanvasClick, false);
+
+  if (typeof initMeasurementModule === "function") {
+    initMeasurementModule();
+  }
 
   animate();
 }
@@ -158,12 +184,34 @@ function animate() {
     controls.autoRotate = false;
   }
 
-  // Pulsing animation for defect 3D pins
+  if (cameraAnimState) {
+    const now = performance.now();
+    const t = Math.min(1.0, (now - cameraAnimState.startTime) / cameraAnimState.duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    camera.position.lerpVectors(cameraAnimState.fromPos, cameraAnimState.toPos, ease);
+    controls.target.lerpVectors(cameraAnimState.fromTarget, cameraAnimState.toTarget, ease);
+    if (t >= 1.0) cameraAnimState = null;
+  }
+
+  // Pulsing animation for defect 3D pins and red damage overlay
   if (currentActiveTab === "damage") {
     const time = Date.now() * 0.004;
     defectPinsGroup.children.forEach((pin, i) => {
-      const scale = 1.0 + 0.15 * Math.sin(time + i * 1.5);
+      const scale = 1.0 + 0.14 * Math.sin(time + i * 1.5);
       pin.scale.set(scale, scale, scale);
+    });
+    damageOverlayMeshes.forEach((mesh, defId) => {
+      if (!mesh.material) return;
+      if (defId === selectedDefectId) {
+        mesh.material.color.setHex(0xff1e1e);
+        mesh.material.opacity = 0.62 + 0.12 * Math.sin(time * 2.0);
+      } else if (defId === hoveredDefectId) {
+        mesh.material.color.setHex(0xff2a2a);
+        mesh.material.opacity = 0.80;
+      } else {
+        mesh.material.color.setHex(mesh.userData.baseColor || 0xef1c1c);
+        mesh.material.opacity = 0.68;
+      }
     });
   }
 
@@ -188,31 +236,67 @@ function switchActiveTab(tabName) {
   currentActiveTab = tabName;
 
   // Update header tab active states
-  const tabDev = document.getElementById("tab-dev");
-  const tabResearch = document.getElementById("tab-research");
-  if (tabDev) tabDev.classList.toggle("active", tabName === "dev");
-  if (tabResearch) tabResearch.classList.toggle("active", tabName === "research");
+  document.getElementById("tab-dev").classList.toggle("active", tabName === "dev");
+  document.getElementById("tab-research").classList.toggle("active", tabName === "research");
+  document.getElementById("tab-damage").classList.toggle("active", tabName === "damage");
+  const tabMeasure = document.getElementById("tab-measure");
+  if (tabMeasure) tabMeasure.classList.toggle("active", tabName === "measure");
 
   // Update left sidebar controls visibility
-  const ctrlDev = document.getElementById("controls-dev");
-  const ctrlResearch = document.getElementById("controls-research");
-  if (ctrlDev) ctrlDev.classList.toggle("active", tabName === "dev");
-  if (ctrlResearch) ctrlResearch.classList.toggle("active", tabName === "research");
+  document.getElementById("controls-dev").classList.toggle("active", tabName === "dev");
+  document.getElementById("controls-research").classList.toggle("active", tabName === "research");
+  document.getElementById("controls-damage").classList.toggle("active", tabName === "damage");
+  const ctrlMeasure = document.getElementById("controls-measure");
+  if (ctrlMeasure) ctrlMeasure.classList.toggle("active", tabName === "measure");
+
+  const measurePill = document.getElementById("measure-canvas-pill");
+  if (measurePill) measurePill.classList.toggle("hidden", tabName !== "measure");
+  if (typeof measurementsGroup !== "undefined") measurementsGroup.visible = (tabName === "measure");
+  if (typeof measurePreviewGroup !== "undefined") measurePreviewGroup.visible = (tabName === "measure");
+  if (typeof measureCursorGroup !== "undefined" && tabName !== "measure") measureCursorGroup.visible = false;
 
   // Update HUD indicator
   const hudTag = document.getElementById("hud-active-mode");
   if (tabName === "dev") {
     if (hudTag) hudTag.innerText = "Mode: Realistic 3D Model (Digital Twin)";
     defectPinsGroup.visible = false;
+    damageOverlayGroup.visible = false;
     closeDefectPopup();
     if (!activeModelMesh) loadDevelopmentModel(currentLod);
     else currentMeshGroup.visible = true;
     if (currentPointsMesh) currentPointsMesh.visible = false;
   } else if (tabName === "research") {
-    if (hudTag) hudTag.innerText = "Mode: Research Results & Multi-Class Benchmarks";
+    hudTag.innerText = "Mode: Research Results & Multi-Class Benchmarks";
     defectPinsGroup.visible = false;
+    damageOverlayGroup.visible = false;
     closeDefectPopup();
     switchResearchArtifact("mesh");
+  } else if (tabName === "damage") {
+    hudTag.innerText = "Mode: AI Damage Detection (Click Red Temple Areas)";
+    defectPinsGroup.visible = showDamagePins;
+    damageOverlayGroup.visible = showDamageOverlay;
+    if (!activeModelMesh) loadDevelopmentModel(currentLod);
+    else {
+      currentMeshGroup.visible = true;
+      if (currentTextureMode !== "texture") setTextureMode("texture");
+    }
+    if (currentPointsMesh) currentPointsMesh.visible = false;
+    focusDamageTemple("main");
+  } else if (tabName === "measure") {
+    hudTag.innerText = "Mode: Calibrated 3D Building Measurement (1:1 Meters)";
+    defectPinsGroup.visible = false;
+    damageOverlayGroup.visible = false;
+    closeDefectPopup();
+    if (!activeModelMesh) loadDevelopmentModel(currentLod);
+    else {
+      currentMeshGroup.visible = true;
+      if (currentTextureMode !== "texture") setTextureMode("texture");
+    }
+    if (currentPointsMesh) currentPointsMesh.visible = false;
+    if (typeof updateMeasureLiveReadout === "function") updateMeasureLiveReadout(null, null);
+    if (controls && controls.target.distanceTo(new THREE.Vector3(0, 0, 3.5)) < 2.0) {
+      focusDamageTemple("main");
+    }
   }
 }
 
@@ -255,6 +339,11 @@ function loadDevelopmentModel(lodType = "master") {
       const center = box.getCenter(new THREE.Vector3());
       activeModelMesh.position.sub(center);
       activeModelMesh.position.z += (box.max.z - box.min.z) * 0.48; // Elevate slightly
+
+      // Sync exact model transform to damageOverlayGroup so red patches sit 1:1 on stone
+      modelAlignmentPos.copy(activeModelMesh.position);
+      modelTransformReady = true;
+      syncDamageOverlayTransform();
 
       // Traverse meshes to configure materials & shadows
       originalMaterials.clear();
@@ -475,83 +564,107 @@ function toggleSemanticLayer(layerName) {
 }
 
 // =========================================================================
-// 3. AI DAMAGE DETECTION: INTERACTIVE DEFECT PINS & ANOMALY CARDS
+// 3. AI DAMAGE DETECTION: RED 3D OVERLAY MESHES, PINS & ANOMALY CARDS
 // =========================================================================
 function loadDefectsData() {
-  fetch("api/damage/inspection.json")
+  fetch("api/damage/inspection.json?v=20261213_red2")
     .then(res => {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     })
     .catch(() => fetch("/api/damage/inspection").then(res => res.json()))
     .then(data => {
+      damageInspectionMeta = data;
       defectsData = data.defects || [];
+      updateHealthGauge(data);
       renderDefectList(defectsData);
       createDefect3DPins(defectsData);
+      loadDamageOverlay((data.overlay_glb || "static/damage_overlay.glb") + "?v=20261213_red2");
     })
     .catch(err => {
-      console.warn("Could not fetch damage API, using built-in defect schema:", err);
-      // Hardcoded fallback matching authentic Amb Temple defects
-      defectsData = [
-        {
-          id: "DEF-01",
-          title: "Collapsed Amalaka / Lantern Apex",
-          severity: "Critical",
-          category: "Structural Void",
-          location_description: "Shikhara Tower Apex (Z = +13.5m)",
-          coordinates: { x: 0.0, y: 0.1, z: 7.2 },
-          dimensions: "Diameter ~2.4m, Depth ~1.1m",
-          probable_cause: "Historical seismic shaking combined with missing tie timbers",
-          conservation_action: "Install weather-resistant titanium internal tie anchors and non-invasive protective cap"
-        },
-        {
-          id: "DEF-02",
-          title: "Fractured Portico Entrance Lintel",
-          severity: "Critical",
-          category: "Masonry Shear Crack",
-          location_description: "Main Sanctum Entrance Beam",
-          coordinates: { x: 0.1, y: -4.8, z: 1.5 },
-          dimensions: "Length ~1.45m, Width 3-8mm",
-          probable_cause: "Differential overburden load from upper pedimentation",
-          conservation_action: "Hydraulic lime micro-grouting and external carbon-fiber rod reinforcement"
-        },
-        {
-          id: "DEF-03",
-          title: "Western Plinth Salt Sub-efflorescence & Spalling",
-          severity: "Moderate",
-          category: "Material Spalling",
-          location_description: "Basal Plinth Molding (Western Facade)",
-          coordinates: { x: -4.2, y: -0.5, z: -0.5 },
-          dimensions: "Surface area ~3.2 sq. meters, Relief loss 15-40mm",
-          probable_cause: "Capillary groundwater rise carrying Salt Range halite minerals",
-          conservation_action: "Cellulose poultice desalination followed by sacrificial lime rendering"
-        },
-        {
-          id: "DEF-04",
-          title: "North-East Facade Joint Leaching & Mortar Loss",
-          severity: "Moderate",
-          category: "Joint Erosion",
-          location_description: "Upper Shikhara Horizontal Masonry Courses",
-          coordinates: { x: 3.5, y: 2.5, z: 4.8 },
-          dimensions: "Depth of open joints: 40-90mm",
-          probable_cause: "Seasonal monsoon rainwater washing through dry ashlar joints",
-          conservation_action: "Deep pointing with natural hydraulic lime (NHL 3.5) mortar"
-        },
-        {
-          id: "DEF-05",
-          title: "Bio-Crust & Lichen Colonization",
-          severity: "Minor",
-          category: "Biological Growth",
-          location_description: "Shaded Northern Pilaster Recesses",
-          coordinates: { x: 1.2, y: 4.2, z: 2.4 },
-          dimensions: "Area ~4.5 sq. meters",
-          probable_cause: "High relative humidity in shaded vertical flutes during winter",
-          conservation_action: "Biocidal wash (quaternary ammonium compound) with soft bristle brush"
-        }
-      ];
+      console.warn("Could not fetch damage inspection JSON:", err);
+      defectsData = [];
       renderDefectList(defectsData);
-      createDefect3DPins(defectsData);
     });
+}
+
+function updateHealthGauge(data) {
+  const scoreEl = document.getElementById("health-score-num");
+  const statusEl = document.getElementById("health-status-badge");
+  const countEl = document.getElementById("health-anomaly-count");
+  const modelEl = document.getElementById("health-ai-model");
+  const circleEl = document.getElementById("health-score-circle");
+
+  const score = data.health_score != null ? data.health_score : 75;
+  if (scoreEl) scoreEl.innerText = score;
+  if (statusEl) statusEl.innerText = data.structural_status || "Monitored";
+  if (countEl) countEl.innerText = `${(data.defects || []).length} AI-Verified Anomalies`;
+  if (modelEl) modelEl.innerText = data.ai_model || "YOLOE-11s-seg + 3D Fusion";
+  if (circleEl) {
+    circleEl.style.borderColor = score >= 80 ? "#10b981" : (score >= 60 ? "#f59e0b" : "#ef4444");
+  }
+}
+
+function loadDamageOverlay(overlayUrl) {
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    overlayUrl,
+    function (gltf) {
+      while (damageOverlayGroup.children.length > 0) {
+        const obj = damageOverlayGroup.children[0];
+        damageOverlayGroup.remove(obj);
+      }
+      damageOverlayMeshes.clear();
+
+      const overlayScene = gltf.scene;
+      overlayScene.traverse((child) => {
+        if (child.isMesh) {
+          // Resolve defect ID from node or mesh name (e.g. "DEF-01")
+          const rawName = (child.parent && child.parent.name && child.parent.name.startsWith("DEF-"))
+            ? child.parent.name
+            : (child.name || "").replace(/_\d+$/, "");
+          const defect = defectsData.find(d => d.id === rawName || d.mesh_node_name === rawName);
+          const defId = defect ? defect.id : rawName;
+
+          // Pure unlit formal crimson-red so warm brown sandstone shadows never turn red into brown
+          const baseColor = (defect && defect.severity === "Critical") ? 0xff1111
+            : (defect && defect.severity === "Moderate") ? 0xef2020 : 0xf43f3f;
+
+          child.material = new THREE.MeshBasicMaterial({
+            color: baseColor,
+            transparent: true,
+            opacity: 0.68,
+            depthWrite: false,
+            toneMapped: false,
+            side: THREE.DoubleSide,
+            polygonOffset: true,
+            polygonOffsetFactor: -3,
+            polygonOffsetUnits: -3
+          });
+          child.renderOrder = 5;
+          child.userData = { defectId: defId, defect: defect || null, baseColor };
+          if (defId) damageOverlayMeshes.set(defId, child);
+        }
+      });
+
+      damageOverlayGroup.add(overlayScene);
+      syncDamageOverlayTransform();
+      applySeverityFilterVisibility();
+      damageOverlayGroup.visible = (currentActiveTab === "damage") && showDamageOverlay;
+      console.log(`Loaded red 3D damage overlay (${damageOverlayMeshes.size} clickable regions).`);
+    },
+    undefined,
+    function (err) {
+      console.warn("Could not load damage_overlay.glb:", err);
+    }
+  );
+}
+
+function syncDamageOverlayTransform() {
+  if (!modelTransformReady) return;
+  damageOverlayGroup.rotation.set(Math.PI / 2, 0, 0);
+  damageOverlayGroup.position.copy(modelAlignmentPos);
+  damageOverlayGroup.updateMatrixWorld(true);
 }
 
 function renderDefectList(defects) {
@@ -559,18 +672,28 @@ function renderDefectList(defects) {
   if (!container) return;
   container.innerHTML = "";
 
-  defects.forEach((d) => {
+  const visible = activeSeverityFilter === "all"
+    ? defects
+    : defects.filter(d => d.severity === activeSeverityFilter);
+
+  if (visible.length === 0) {
+    container.innerHTML = `<p class="hint-text">No anomalies match the selected severity filter.</p>`;
+    return;
+  }
+
+  visible.forEach((d) => {
     const item = document.createElement("div");
-    item.className = `defect-card-item sev-${d.severity.toLowerCase()}`;
+    item.className = `defect-card-item sev-${d.severity.toLowerCase()}` + (d.id === selectedDefectId ? " active" : "");
     item.id = `item-${d.id}`;
     item.onclick = () => focusOnDefect(d.id);
 
+    const areaTag = d.surface_area_m2 != null ? ` • ${d.surface_area_m2} m²` : "";
     item.innerHTML = `
       <div class="def-head">
-        <span class="def-id">${d.id}</span>
+        <span class="def-id">${d.id}${areaTag}</span>
         <span class="def-badge ${d.severity.toLowerCase()}">${d.severity}</span>
       </div>
-      <div class="def-title">${d.title}</div>
+      <div class="def-title">${d.category || d.title}</div>
       <div class="def-sub">${d.location_description}</div>
     `;
     container.appendChild(item);
@@ -578,61 +701,131 @@ function renderDefectList(defects) {
 }
 
 function createDefect3DPins(defects) {
-  // Clear existing pins
   while (defectPinsGroup.children.length > 0) {
     defectPinsGroup.remove(defectPinsGroup.children[0]);
   }
 
   defects.forEach((d) => {
-    // Create outer glowing beacon sphere
-    const sphereGeo = new THREE.SphereGeometry(0.35, 16, 16);
-    const colorHex = d.severity === "Critical" ? 0xef4444 : (d.severity === "Moderate" ? 0xf59e0b : 0x10b981);
+    const sphereGeo = new THREE.SphereGeometry(0.28, 16, 16);
+    const colorHex = d.severity === "Critical" ? 0xef4444 : (d.severity === "Moderate" ? 0xf59e0b : 0xf97316);
     const sphereMat = new THREE.MeshBasicMaterial({ color: colorHex, wireframe: true });
     const pinMesh = new THREE.Mesh(sphereGeo, sphereMat);
 
-    // Inner solid core
-    const coreGeo = new THREE.SphereGeometry(0.18, 16, 16);
+    const coreGeo = new THREE.SphereGeometry(0.14, 16, 16);
     const coreMat = new THREE.MeshBasicMaterial({ color: colorHex });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     pinMesh.add(coreMesh);
 
     pinMesh.position.set(d.coordinates.x, d.coordinates.y, d.coordinates.z);
-    pinMesh.userData = d; // Store defect data
+    pinMesh.userData = d;
     defectPinsGroup.add(pinMesh);
   });
 
-  defectPinsGroup.visible = (currentActiveTab === "damage");
+  applySeverityFilterVisibility();
+  defectPinsGroup.visible = (currentActiveTab === "damage") && showDamagePins;
+}
+
+function applySeverityFilterVisibility() {
+  damageOverlayMeshes.forEach((mesh, defId) => {
+    const d = defectsData.find(item => item.id === defId);
+    const matches = activeSeverityFilter === "all" || (d && d.severity === activeSeverityFilter);
+    mesh.visible = matches;
+  });
+  defectPinsGroup.children.forEach((pin) => {
+    const d = pin.userData;
+    const matches = activeSeverityFilter === "all" || (d && d.severity === activeSeverityFilter);
+    pin.visible = matches;
+  });
+}
+
+function filterDefectsBySeverity(sev) {
+  activeSeverityFilter = sev;
+  ["all", "critical", "moderate", "minor"].forEach(s => {
+    const btn = document.getElementById(`sev-filter-${s}`);
+    if (btn) btn.classList.toggle("active", s.toLowerCase() === sev.toLowerCase());
+  });
+  renderDefectList(defectsData);
+  applySeverityFilterVisibility();
+}
+
+function toggleDamageOverlay(checked) {
+  showDamageOverlay = !!checked;
+  damageOverlayGroup.visible = (currentActiveTab === "damage") && showDamageOverlay;
+}
+
+function toggleDamagePins(checked) {
+  showDamagePins = !!checked;
+  defectPinsGroup.visible = (currentActiveTab === "damage") && showDamagePins;
+}
+
+function animateCameraTo(toTarget, toPos, duration = 600) {
+  if (!camera || !controls) return;
+  cameraAnimState = {
+    startTime: performance.now(),
+    duration,
+    fromPos: camera.position.clone(),
+    fromTarget: controls.target.clone(),
+    toPos: toPos.clone(),
+    toTarget: toTarget.clone()
+  };
+}
+
+function focusDamageTemple(templeKey) {
+  if (!camera || !controls) return;
+  if (templeKey === "west") {
+    animateCameraTo(new THREE.Vector3(-44.8, 0.2, 22.0), new THREE.Vector3(-31.0, -14.0, 26.5), 650);
+  } else {
+    animateCameraTo(new THREE.Vector3(46.2, -2.0, 17.8), new THREE.Vector3(31.5, -16.5, 22.5), 650);
+  }
 }
 
 function focusOnDefect(defectId) {
+  selectDefect(defectId, true);
+}
+
+function updateSelectedDefectOutline(defectId) {
+  if (selectedOutlineMesh) {
+    if (selectedOutlineMesh.parent) selectedOutlineMesh.parent.remove(selectedOutlineMesh);
+    if (selectedOutlineMesh.geometry) selectedOutlineMesh.geometry.dispose();
+    if (selectedOutlineMesh.material) selectedOutlineMesh.material.dispose();
+    selectedOutlineMesh = null;
+  }
+  const targetMesh = damageOverlayMeshes.get(defectId);
+  if (targetMesh && targetMesh.geometry) {
+    const edgeGeo = new THREE.EdgesGeometry(targetMesh.geometry, 18);
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, toneMapped: false });
+    selectedOutlineMesh = new THREE.LineSegments(edgeGeo, edgeMat);
+    targetMesh.add(selectedOutlineMesh);
+  }
+}
+
+function selectDefect(defectId, moveCamera = true) {
   const defect = defectsData.find(d => d.id === defectId);
   if (!defect) return;
 
-  // Highlight list item
+  selectedDefectId = defectId;
+  updateSelectedDefectOutline(defectId);
+
   document.querySelectorAll(".defect-card-item").forEach(el => el.classList.remove("active"));
   const activeEl = document.getElementById(`item-${defectId}`);
-  if (activeEl) activeEl.classList.add("active");
+  if (activeEl) {
+    activeEl.classList.add("active");
+    activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
 
-  // Show detailed popup
   showDefectPopup(defect);
 
-  // Smooth camera animation towards the defect
-  const targetPos = new THREE.Vector3(defect.coordinates.x, defect.coordinates.y, defect.coordinates.z);
-  const offset = new THREE.Vector3(
-    defect.coordinates.x * 1.5 + (defect.coordinates.x >= 0 ? 4 : -4),
-    defect.coordinates.y * 1.5 - 5,
-    defect.coordinates.z + 1.5
-  );
+  if (moveCamera) {
+    moveCameraToDefect(defect);
+  }
 
-  controls.target.copy(targetPos);
-  camera.position.copy(offset);
-  controls.update();
-
-  // Populate conservation details in sidebar
   const detailsBox = document.getElementById("active-defect-details");
   if (detailsBox) {
+    const confStr = defect.confidence != null ? `${Math.round(defect.confidence * 100)}%` : "--";
     detailsBox.innerHTML = `
-      <div class="cons-header"><strong>${defect.title}</strong> (${defect.id})</div>
+      <div class="cons-header"><strong>${defect.category || defect.title}</strong> (${defect.id})</div>
+      <div class="cons-line"><strong>Temple Portion:</strong> ${defect.location_description}</div>
+      <div class="cons-line"><strong>Severity:</strong> ${defect.severity} (${defect.severity_score != null ? defect.severity_score + "/100" : "--"}) • <strong>AI Conf:</strong> ${confStr}</div>
       <div class="cons-line"><strong>Dimensions:</strong> ${defect.dimensions}</div>
       <div class="cons-line"><strong>Root Cause:</strong> ${defect.probable_cause}</div>
       <div class="cons-action-highlight">
@@ -642,41 +835,137 @@ function focusOnDefect(defectId) {
   }
 }
 
+function moveCameraToDefect(defect) {
+  if (!defect) return;
+  let toTarget, toPos;
+  if (defect.camera_view && defect.camera_view.pos && defect.camera_view.target) {
+    toTarget = new THREE.Vector3(...defect.camera_view.target);
+    toPos = new THREE.Vector3(...defect.camera_view.pos);
+  } else {
+    toTarget = new THREE.Vector3(defect.coordinates.x, defect.coordinates.y, defect.coordinates.z);
+    toPos = new THREE.Vector3(defect.coordinates.x - 4.5, defect.coordinates.y - 4.5, defect.coordinates.z + 2.0);
+  }
+  animateCameraTo(toTarget, toPos, 620);
+}
+
+function focusCameraOnActiveDefect() {
+  if (!selectedDefectId) return;
+  const defect = defectsData.find(d => d.id === selectedDefectId);
+  if (defect) moveCameraToDefect(defect);
+}
+
 function showDefectPopup(d) {
   const card = document.getElementById("defect-popup-card");
-  document.getElementById("pop-severity").innerText = d.severity;
-  document.getElementById("pop-severity").className = `popup-tag ${d.severity.toLowerCase()}`;
-  document.getElementById("pop-title").innerText = d.title;
-  document.getElementById("pop-location").innerText = d.location_description;
+  const sevTag = document.getElementById("pop-severity");
+  sevTag.innerText = d.severity;
+  sevTag.className = `popup-tag ${d.severity.toLowerCase()}`;
+
+  const scoreEl = document.getElementById("pop-score");
+  if (scoreEl) scoreEl.innerText = d.severity_score != null ? `Severity ${d.severity_score}/100` : d.id;
+
+  document.getElementById("pop-title").innerText = `${d.id}: ${d.title}`;
+  document.getElementById("pop-location").innerText = `Temple Portion: ${d.location_description}`;
+  const typeEl = document.getElementById("pop-type");
+  if (typeEl) typeEl.innerText = d.category || d.title;
+
+  const confEl = document.getElementById("pop-confidence");
+  if (confEl) {
+    const confPct = d.confidence != null ? `${Math.round(d.confidence * 100)}%` : "N/A";
+    const views = d.supporting_views != null ? ` (${d.supporting_views} multi-view confirmations)` : "";
+    confEl.innerText = `${confPct}${views}`;
+  }
+
   document.getElementById("pop-dimensions").innerText = d.dimensions;
   document.getElementById("pop-cause").innerText = d.probable_cause;
   document.getElementById("pop-action").innerText = d.conservation_action;
+
+  const evWrap = document.getElementById("pop-evidence-wrap");
+  const evImg = document.getElementById("pop-evidence-img");
+  if (evWrap && evImg) {
+    if (d.evidence_crop) {
+      evImg.src = d.evidence_crop + "?v=20261213";
+      evWrap.classList.remove("hidden");
+    } else {
+      evWrap.classList.add("hidden");
+    }
+  }
   card.classList.remove("hidden");
 }
 
 function closeDefectPopup() {
+  selectedDefectId = null;
+  updateSelectedDefectOutline(null);
   const card = document.getElementById("defect-popup-card");
   if (card) card.classList.add("hidden");
 }
 
-function onCanvasClick(event) {
-  if (currentActiveTab !== "damage") return;
-
+function findDefectHit(clientX, clientY) {
   const rect = renderer.domElement.getBoundingClientRect();
-  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
+  mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObjects(defectPinsGroup.children, true);
 
-  if (intersects.length > 0) {
-    let clickedPin = intersects[0].object;
-    while (clickedPin.parent && clickedPin.parent !== defectPinsGroup) {
-      clickedPin = clickedPin.parent;
+  // Prioritize clicking directly on red 3D damaged mesh patches
+  if (showDamageOverlay && damageOverlayGroup.visible) {
+    const overlayHits = raycaster.intersectObjects(damageOverlayGroup.children, true)
+      .filter(h => h.object.visible && h.object.userData && h.object.userData.defectId);
+    if (overlayHits.length > 0) {
+      return overlayHits[0].object.userData.defectId;
     }
-    if (clickedPin.userData && clickedPin.userData.id) {
-      focusOnDefect(clickedPin.userData.id);
+  }
+
+  // Fallback to 3D beacon pins
+  if (showDamagePins && defectPinsGroup.visible) {
+    const pinHits = raycaster.intersectObjects(defectPinsGroup.children, true);
+    if (pinHits.length > 0) {
+      let clickedPin = pinHits[0].object;
+      while (clickedPin.parent && clickedPin.parent !== defectPinsGroup) {
+        clickedPin = clickedPin.parent;
+      }
+      if (clickedPin.visible && clickedPin.userData && clickedPin.userData.id) {
+        return clickedPin.userData.id;
+      }
     }
+  }
+  return null;
+}
+
+function onCanvasPointerMove(event) {
+  if (currentActiveTab === "measure" && typeof handleMeasurePointerMove === "function") {
+    handleMeasurePointerMove(event);
+    return;
+  }
+  if (currentActiveTab !== "damage") {
+    if (hoveredDefectId !== null) {
+      hoveredDefectId = null;
+      renderer.domElement.style.cursor = "grab";
+    }
+    return;
+  }
+  const hitId = findDefectHit(event.clientX, event.clientY);
+  hoveredDefectId = hitId;
+  renderer.domElement.style.cursor = hitId ? "pointer" : "grab";
+}
+
+function onCanvasClick(event) {
+  if (currentActiveTab === "measure" && typeof handleMeasureClick === "function") {
+    handleMeasureClick(event);
+    return;
+  }
+  if (currentActiveTab !== "damage") return;
+  const dx = event.clientX - pointerDownPos.x;
+  const dy = event.clientY - pointerDownPos.y;
+  if (Math.hypot(dx, dy) > 6) return; // Ignore orbit/pan drag releases
+
+  const hitId = findDefectHit(event.clientX, event.clientY);
+  if (hitId) {
+    const defect = defectsData.find(d => d.id === hitId);
+    let shouldFly = true;
+    if (defect && defect.coordinates) {
+      const targetV = new THREE.Vector3(defect.coordinates.x, defect.coordinates.y, defect.coordinates.z);
+      shouldFly = camera.position.distanceTo(targetV) > 8.5;
+    }
+    selectDefect(hitId, shouldFly);
   }
 }
 
@@ -783,11 +1072,19 @@ function closeAllPanels() {
   updatePanelStates();
 }
 
-// Global ESC key listener to dismiss slide panels or defect popup
+// Global ESC/Enter/Backspace shortcuts for panels, popups, and 3D measurement
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeAllPanels();
     closeDefectPopup();
+    if (currentActiveTab === "measure" && typeof activeMeasurePoints !== "undefined" && activeMeasurePoints.length > 0) {
+      activeMeasurePoints = [];
+      if (typeof rebuildActivePreviewVisuals === "function") rebuildActivePreviewVisuals(null);
+    }
+  } else if (e.key === "Enter" && currentActiveTab === "measure") {
+    if (typeof finishActiveMeasurement === "function") finishActiveMeasurement();
+  } else if (e.key === "Backspace" && currentActiveTab === "measure") {
+    if (typeof undoLastMeasurePoint === "function") undoLastMeasurePoint();
   }
 });
 

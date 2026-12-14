@@ -6,9 +6,9 @@
 [![Reconstruction](https://img.shields.io/badge/3D%20Engine-3D%20Gaussian%20Splatting-orange?style=for-the-badge)](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
 [![Case Study](https://img.shields.io/badge/Heritage%20Site-Amb%20Hindu%20Shahi%20Temple-yellow?style=for-the-badge)](https://en.wikipedia.org/wiki/Amb_Temples)
 
-> **Live Interactive Digital Twin & 3D Viewer:**  
+> **Live Interactive Digital Twin & 3D Viewer (GitHub Pages):**  
 > 🏛️ **[https://abubakar-netizen.github.io/virsa-3d/](https://abubakar-netizen.github.io/virsa-3d/)**  
-> Explore the authentic photo-textured 3D Hindu Shahi temple, switch between LODs, inspect ASPRS semantic layers, and interact with structural damage anomalies directly in your browser.
+> Explore the authentic photo-textured 3D Hindu Shahi temple, switch between LODs, inspect ASPRS semantic layers, run **AI Damage Detection (YOLOE-11s-seg + 3D Geometric Fusion)**, and perform **Calibrated 3D Building Measurements** directly in your browser.
 
 ---
 
@@ -145,11 +145,14 @@ virsa-3d/
 ├── docs/                           # GitHub Pages Interactive 3D Digital Twin Platform
 │   ├── index.html                  # Three.js 3D Viewport & HUD Interface
 │   ├── style.css                   # Responsive dark-theme UI styling
-│   ├── app.js                      # Three.js PBR renderer, LOD switcher, defect pins
+│   ├── app.js                      # Three.js PBR renderer, LOD switcher, damage overlay
+│   ├── measurement.js              # Calibrated 3D building measurement & CSV export
 │   ├── .nojekyll                   # Bypasses Jekyll processing on GitHub Pages
-│   ├── api/damage/inspection.json  # Static defect diagnostic anomaly catalogue
+│   ├── api/damage/inspection.json  # AI-detected structural damage catalogue + crops/
+│   ├── api/measurement/            # Verified architectural benchmarks & AI measurements
 │   └── static/
 │       ├── amb_temple_web.glb      # Optimized 60 FPS Web 3D Twin (300k faces, 7.45 MB)
+│       ├── damage_overlay.glb      # Conforming red 3D AI damage overlay meshes
 │       ├── 3dgs_structure.ply      # ASPRS Class 6 Structure Radiance Cloud (4.08 MB)
 │       └── amb_temple_research_3dgs.ply # Multi-Class 3DGS Cloud (1.91 MB)
 ├── figures/                        # High-resolution publication figures (Fig 1 – Fig 8)
@@ -185,14 +188,18 @@ virsa-3d/
 ├── src/                            # Core neural, geometric, and evaluation modules
 │   ├── api/main.py                 # FastAPI REST backend
 │   ├── consistency/viewpoint_aware_fusion.py # PCA normal estimation & Z-buffer culling
+│   ├── damage_detection/           # Standalone YOLOE + 3D Geometric Damage Detection module
 │   ├── evaluation/metrics.py       # IoU, F1, Voxel IoU, M3C2 computation
+│   ├── measurement/                # Standalone 1:1 SI Metrology, GPS Verifier & AI Measurer
 │   ├── preprocessing/dataset_loader.py # Drone EXIF & trajectory parser
 │   ├── segmentation/sam2_segmenter.py  # Meta SAM 2.1 foundation model wrapper
 │   ├── segmentation/contour_segmenter.py # OpenCV GrabCut ground-truth generator
 │   ├── sfm/real_sfm_engine.py      # SIFT matching & ray triangulation engine
 │   └── web/                        # Web viewer source files
 ├── tests/
-│   └── test_pipeline.py            # Automated unit tests for metrics and geometry
+│   ├── test_pipeline.py            # Automated unit tests for metrics and geometry
+│   ├── test_damage_detection.py    # Unit & API tests for AI Damage Detection module
+│   └── test_measurement.py         # Unit & API tests for 3D Metrology & GPS Verifier
 ├── configs/                        # Configuration parameters for baseline and proposed
 ├── requirements.txt                # Python package dependencies
 ├── .gitignore                      # Excludes large raw datasets, databases, and Overleaf

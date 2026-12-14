@@ -1,0 +1,434 @@
+{
+  "site": "Amb Hindu Shahi Temple Complex",
+  "calibration": {
+    "meters_per_unit": 1.0,
+    "gsd_mm_per_pixel": 2.1,
+    "rms_reprojection_error_px": 0.455,
+    "m3c2_mean_distance_cm": 5.18,
+    "m3c2_lod95_cm": 2.84,
+    "coordinate_system": "WGS 84 / UTM Zone 43N (Local Metric)",
+    "plinth_datum_asl_m": 805.08
+  },
+  "benchmarks": [
+    {
+      "id": "BM-01",
+      "label": "Main Temple Height (Plinth to Shikhara Apex)",
+      "temple": "Main Temple (Temple 1)",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            41.9678,
+            -2.2569,
+            13.0723
+          ],
+          [
+            47.21,
+            -2.7661,
+            26.598
+          ]
+        ],
+        "points_colmap": [
+          [
+            71.3108,
+            -0.1024,
+            808.2068
+          ],
+          [
+            76.553,
+            -0.6117,
+            821.7325
+          ]
+        ],
+        "total_length_3d_m": 14.515,
+        "horizontal_span_m": 5.2668,
+        "vertical_delta_m": 13.5257,
+        "overall_slope_deg": 68.72,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              41.9678,
+              -2.2569,
+              13.0723
+            ],
+            "end_threejs": [
+              47.21,
+              -2.7661,
+              26.598
+            ],
+            "length_3d_m": 14.515,
+            "horizontal_xy_m": 5.2668,
+            "vertical_dz_m": 13.5257,
+            "slope_deg": 68.72
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          40.0,
+          -15.0,
+          22.0
+        ],
+        "target": [
+          46.2,
+          -1.5,
+          18.5
+        ]
+      }
+    },
+    {
+      "id": "BM-02",
+      "label": "Courtyard Terrace Width (South to North)",
+      "temple": "Main Temple (Temple 1)",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            46.1124,
+            -11.1326,
+            7.2718
+          ],
+          [
+            45.7323,
+            6.2092,
+            6.224
+          ]
+        ],
+        "points_colmap": [
+          [
+            75.4554,
+            -8.9781,
+            802.4064
+          ],
+          [
+            75.0753,
+            8.3637,
+            801.3586
+          ]
+        ],
+        "total_length_3d_m": 17.3776,
+        "horizontal_span_m": 17.3459,
+        "vertical_delta_m": -1.0478,
+        "overall_slope_deg": 3.46,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              46.1124,
+              -11.1326,
+              7.2718
+            ],
+            "end_threejs": [
+              45.7323,
+              6.2092,
+              6.224
+            ],
+            "length_3d_m": 17.3776,
+            "horizontal_xy_m": 17.3459,
+            "vertical_dz_m": -1.0478,
+            "slope_deg": 3.46
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          30.0,
+          -12.0,
+          26.0
+        ],
+        "target": [
+          46.5,
+          -1.5,
+          11.5
+        ]
+      }
+    },
+    {
+      "id": "BM-03",
+      "label": "Trifoliate Portico Facade Span",
+      "temple": "Main Temple (Temple 1)",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            42.6011,
+            -4.6743,
+            16.6164
+          ],
+          [
+            41.555,
+            0.3081,
+            16.1398
+          ]
+        ],
+        "points_colmap": [
+          [
+            71.9441,
+            -2.5199,
+            811.751
+          ],
+          [
+            70.898,
+            2.4625,
+            811.2744
+          ]
+        ],
+        "total_length_3d_m": 5.1133,
+        "horizontal_span_m": 5.091,
+        "vertical_delta_m": -0.4766,
+        "overall_slope_deg": 5.35,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              42.6011,
+              -4.6743,
+              16.6164
+            ],
+            "end_threejs": [
+              41.555,
+              0.3081,
+              16.1398
+            ],
+            "length_3d_m": 5.1133,
+            "horizontal_xy_m": 5.091,
+            "vertical_dz_m": -0.4766,
+            "slope_deg": 5.35
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          35.5,
+          -2.0,
+          17.5
+        ],
+        "target": [
+          42.6,
+          -2.0,
+          16.5
+        ]
+      }
+    },
+    {
+      "id": "BM-04",
+      "label": "Portico Sanctum Height (Threshold to Lintel)",
+      "temple": "Main Temple (Temple 1)",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            42.0299,
+            -2.4622,
+            11.9434
+          ],
+          [
+            43.1465,
+            -2.0687,
+            18.5878
+          ]
+        ],
+        "points_colmap": [
+          [
+            71.3728,
+            -0.3078,
+            807.078
+          ],
+          [
+            72.4895,
+            0.0857,
+            813.7224
+          ]
+        ],
+        "total_length_3d_m": 6.7491,
+        "horizontal_span_m": 1.1839,
+        "vertical_delta_m": 6.6444,
+        "overall_slope_deg": 79.9,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              42.0299,
+              -2.4622,
+              11.9434
+            ],
+            "end_threejs": [
+              43.1465,
+              -2.0687,
+              18.5878
+            ],
+            "length_3d_m": 6.7491,
+            "horizontal_xy_m": 1.1839,
+            "vertical_dz_m": 6.6444,
+            "slope_deg": 79.9
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          35.5,
+          -2.2,
+          16.0
+        ],
+        "target": [
+          43.2,
+          -2.0,
+          15.5
+        ]
+      }
+    },
+    {
+      "id": "BM-05",
+      "label": "West Shrine Height (Plinth to Crown)",
+      "temple": "West Shrine (Temple 2)",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            -42.9398,
+            -1.1194,
+            22.7302
+          ],
+          [
+            -45.2517,
+            0.3834,
+            30.5224
+          ]
+        ],
+        "points_colmap": [
+          [
+            -13.5969,
+            1.035,
+            817.8648
+          ],
+          [
+            -15.9088,
+            2.5379,
+            825.657
+          ]
+        ],
+        "total_length_3d_m": 8.2657,
+        "horizontal_span_m": 2.7574,
+        "vertical_delta_m": 7.7922,
+        "overall_slope_deg": 70.51,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              -42.9398,
+              -1.1194,
+              22.7302
+            ],
+            "end_threejs": [
+              -45.2517,
+              0.3834,
+              30.5224
+            ],
+            "length_3d_m": 8.2657,
+            "horizontal_xy_m": 2.7574,
+            "vertical_dz_m": 7.7922,
+            "slope_deg": 70.51
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          -33.0,
+          -12.0,
+          26.0
+        ],
+        "target": [
+          -44.5,
+          0.2,
+          23.0
+        ]
+      }
+    },
+    {
+      "id": "BM-06",
+      "label": "Processional Causeway Span (East to West)",
+      "temple": "Complex Site",
+      "result": {
+        "mode": "point_to_point",
+        "point_count": 2,
+        "points_threejs": [
+          [
+            33.672,
+            -3.0943,
+            9.5864
+          ],
+          [
+            -35.0753,
+            -2.1498,
+            19.5982
+          ]
+        ],
+        "points_colmap": [
+          [
+            63.0149,
+            -0.9398,
+            804.721
+          ],
+          [
+            -5.7323,
+            0.0046,
+            814.7328
+          ]
+        ],
+        "total_length_3d_m": 69.4788,
+        "horizontal_span_m": 68.7537,
+        "vertical_delta_m": 10.0118,
+        "overall_slope_deg": 8.29,
+        "enclosed_area_xy_m2": null,
+        "uncertainty_cm": 2.84,
+        "segments": [
+          {
+            "index": 1,
+            "start_threejs": [
+              33.672,
+              -3.0943,
+              9.5864
+            ],
+            "end_threejs": [
+              -35.0753,
+              -2.1498,
+              19.5982
+            ],
+            "length_3d_m": 69.4788,
+            "horizontal_xy_m": 68.7537,
+            "vertical_dz_m": 10.0118,
+            "slope_deg": 8.29
+          }
+        ]
+      },
+      "camera_view": {
+        "pos": [
+          0.0,
+          -45.0,
+          40.0
+        ],
+        "target": [
+          0.0,
+          -1.5,
+          14.0
+        ]
+      }
+    }
+  ]
+}

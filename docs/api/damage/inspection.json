@@ -1,85 +1,997 @@
 {
-  "site": "Amb Hindu Shahi Temple",
-  "health_score": 78,
-  "structural_status": "Stable with Localized Vulnerabilities",
-  "conservation_priority": "Immediate Joint Stabilization & Lintel Grouting",
-  "last_survey_date": "2026-11-15",
-  "total_anomalies_logged": 5,
+  "site": "Amb Hindu Shahi Temple Complex",
+  "ai_model": "YOLOE-11s-seg (MobileCLIP 3x3 Tiled) + 3D Geometric Fusion",
+  "views_analyzed": 28,
+  "health_score": 35,
+  "structural_status": "Stabilization Required (Localized Critical Anomalies)",
+  "conservation_priority": "Portico Lintel Stabilization, Summit Capping & Salt Desalination",
+  "last_survey_date": "2026-12-13",
+  "overlay_glb": "static/damage_overlay.glb",
+  "total_anomalies_logged": 24,
   "defects": [
     {
       "id": "DEF-01",
-      "title": "Collapsed Lantern / Amalaka Summit",
+      "mesh_node_name": "DEF-01",
+      "title": "Structural Void \u2014 Trifoliate Portico Upper Lintel & Pediment",
       "category": "Structural Void / Superstructure Failure",
+      "category_key": "structural_void",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Trifoliate Portico Upper Lintel & Pediment",
       "severity": "Critical",
-      "location_description": "Shikhara Tower Apex (Z = +13.5m)",
+      "severity_score": 88,
+      "confidence": 0.98,
+      "supporting_views": 8,
+      "surface_area_m2": 3.83,
+      "face_count": 128,
+      "evidence_crop": "api/damage/crops/DEF-01.jpg",
       "coordinates": {
-        "x": 0.0,
-        "y": 0.2,
-        "z": 6.8
+        "x": 43.067,
+        "y": -2.101,
+        "z": 17.191
       },
-      "dimensions": "Diameter ~2.4m, Depth ~1.1m",
-      "probable_cause": "Historical seismic shaking combined with missing tie timbers",
-      "conservation_action": "Install weather-resistant titanium internal tie anchors and non-invasive protective cap"
+      "colmap_coordinates": {
+        "x": 72.41,
+        "y": 0.054,
+        "z": 812.326
+      },
+      "camera_view": {
+        "pos": [
+          36.175,
+          -3.713,
+          18.511
+        ],
+        "target": [
+          43.067,
+          -2.101,
+          17.191
+        ]
+      },
+      "dimensions": "Span 1.80m \u00d7 3.37m \u00d7 4.24m (Area 3.83 m\u00b2)",
+      "probable_cause": "Historical seismic shaking, loss of crowning amalaka/lantern courses, and missing timber ties",
+      "conservation_action": "Install non-invasive titanium internal tie anchors, lime-pozzolan stabilization, and weatherproof capping"
     },
     {
       "id": "DEF-02",
-      "title": "Fractured Portico Entrance Lintel",
-      "category": "Masonry Shear Crack",
+      "mesh_node_name": "DEF-02",
+      "title": "Structural Void \u2014 South Carved Ashlar Flank",
+      "category": "Structural Void / Superstructure Failure",
+      "category_key": "structural_void",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 South Carved Ashlar Flank",
       "severity": "Critical",
-      "location_description": "Main Sanctum Entrance Beam",
+      "severity_score": 87,
+      "confidence": 0.84,
+      "supporting_views": 6,
+      "surface_area_m2": 3.82,
+      "face_count": 142,
+      "evidence_crop": "api/damage/crops/DEF-02.jpg",
       "coordinates": {
-        "x": -0.85,
-        "y": -2.4,
-        "z": 0.95
+        "x": 44.074,
+        "y": -5.372,
+        "z": 16.939
       },
-      "dimensions": "Length ~1.45m, Width 3-8mm",
-      "probable_cause": "Differential overburden load from upper pediment pedimentation",
-      "conservation_action": "Hydraulic lime micro-grouting and external carbon-fiber rod reinforcement"
+      "colmap_coordinates": {
+        "x": 73.417,
+        "y": -3.217,
+        "z": 812.074
+      },
+      "camera_view": {
+        "pos": [
+          38.838,
+          -10.144,
+          18.225
+        ],
+        "target": [
+          44.074,
+          -5.372,
+          16.939
+        ]
+      },
+      "dimensions": "Span 1.58m \u00d7 0.70m \u00d7 3.42m (Area 3.82 m\u00b2)",
+      "probable_cause": "Historical seismic shaking, loss of crowning amalaka/lantern courses, and missing timber ties",
+      "conservation_action": "Install non-invasive titanium internal tie anchors, lime-pozzolan stabilization, and weatherproof capping"
     },
     {
       "id": "DEF-03",
-      "title": "Western Plinth Salt Sub-efflorescence & Spalling",
-      "category": "Material Deterioration / Spalling",
-      "severity": "Moderate",
-      "location_description": "Basal Plinth Molding (Western Facade)",
+      "mesh_node_name": "DEF-03",
+      "title": "Structural Void \u2014 Upper Shikhara Crown",
+      "category": "Structural Void / Superstructure Failure",
+      "category_key": "structural_void",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Upper Shikhara Crown",
+      "severity": "Critical",
+      "severity_score": 87,
+      "confidence": 0.84,
+      "supporting_views": 3,
+      "surface_area_m2": 3.82,
+      "face_count": 102,
+      "evidence_crop": "api/damage/crops/DEF-03.jpg",
       "coordinates": {
-        "x": -2.8,
-        "y": -0.5,
-        "z": -1.8
+        "x": -41.204,
+        "y": 0.689,
+        "z": 27.05
       },
-      "dimensions": "Surface area ~3.2 sq. meters, Relief loss 15-40mm",
-      "probable_cause": "Capillary groundwater rise carrying Salt Range halite minerals",
-      "conservation_action": "Cellulose poultice desalination followed by sacrificial lime rendering"
+      "colmap_coordinates": {
+        "x": -11.861,
+        "y": 2.843,
+        "z": 822.185
+      },
+      "camera_view": {
+        "pos": [
+          -34.318,
+          1.166,
+          29.1
+        ],
+        "target": [
+          -41.204,
+          0.689,
+          27.05
+        ]
+      },
+      "dimensions": "Span 2.52m \u00d7 3.57m \u00d7 1.72m (Area 3.82 m\u00b2)",
+      "probable_cause": "Historical seismic shaking, loss of crowning amalaka/lantern courses, and missing timber ties",
+      "conservation_action": "Install non-invasive titanium internal tie anchors, lime-pozzolan stabilization, and weatherproof capping"
     },
     {
       "id": "DEF-04",
-      "title": "North-East Facade Joint Leaching & Mortar Loss",
-      "category": "Joint Erosion / Mortar Depletion",
-      "severity": "Moderate",
-      "location_description": "Upper Shikhara Horizontal Masonry Courses",
+      "mesh_node_name": "DEF-04",
+      "title": "Structural Void \u2014 Eastern Portico Facade",
+      "category": "Structural Void / Superstructure Failure",
+      "category_key": "structural_void",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Eastern Portico Facade",
+      "severity": "Critical",
+      "severity_score": 87,
+      "confidence": 0.84,
+      "supporting_views": 2,
+      "surface_area_m2": 3.8,
+      "face_count": 136,
+      "evidence_crop": "api/damage/crops/DEF-04.jpg",
       "coordinates": {
-        "x": 1.9,
-        "y": 1.4,
-        "z": 4.1
+        "x": -41.752,
+        "y": 1.738,
+        "z": 23.256
       },
-      "dimensions": "Depth of open joints: 40-90mm",
-      "probable_cause": "Intense seasonal monsoon rainwater washing through dry ashlar joints",
-      "conservation_action": "Deep pointing with natural hydraulic lime (NHL 3.5) mortar"
+      "colmap_coordinates": {
+        "x": -12.409,
+        "y": 3.893,
+        "z": 818.39
+      },
+      "camera_view": {
+        "pos": [
+          -35.123,
+          3.678,
+          25.288
+        ],
+        "target": [
+          -41.752,
+          1.738,
+          23.256
+        ]
+      },
+      "dimensions": "Span 1.54m \u00d7 2.30m \u00d7 3.71m (Area 3.80 m\u00b2)",
+      "probable_cause": "Historical seismic shaking, loss of crowning amalaka/lantern courses, and missing timber ties",
+      "conservation_action": "Install non-invasive titanium internal tie anchors, lime-pozzolan stabilization, and weatherproof capping"
     },
     {
       "id": "DEF-05",
-      "title": "Bio-Crust & Lichen Colonization",
-      "category": "Biological Growth",
-      "severity": "Minor",
-      "location_description": "Shaded Northern Pilaster Recesses",
+      "mesh_node_name": "DEF-05",
+      "title": "Structural Void \u2014 North Fluted Pilasters",
+      "category": "Structural Void / Superstructure Failure",
+      "category_key": "structural_void",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North Fluted Pilasters",
+      "severity": "Critical",
+      "severity_score": 86,
+      "confidence": 0.709,
+      "supporting_views": 2,
+      "surface_area_m2": 3.82,
+      "face_count": 196,
+      "evidence_crop": "api/damage/crops/DEF-05.jpg",
       "coordinates": {
-        "x": 0.4,
-        "y": 2.6,
-        "z": 2.2
+        "x": 48.518,
+        "y": 2.781,
+        "z": 16.22
       },
-      "dimensions": "Area ~4.5 sq. meters",
-      "probable_cause": "High relative humidity in shaded vertical flutes during winter",
-      "conservation_action": "Biocidal wash (quaternary ammonium compound) with soft bristle brush"
+      "colmap_coordinates": {
+        "x": 77.861,
+        "y": 4.935,
+        "z": 811.354
+      },
+      "camera_view": {
+        "pos": [
+          51.392,
+          9.253,
+          17.521
+        ],
+        "target": [
+          48.518,
+          2.781,
+          16.22
+        ]
+      },
+      "dimensions": "Span 2.44m \u00d7 0.84m \u00d7 6.09m (Area 3.82 m\u00b2)",
+      "probable_cause": "Historical seismic shaking, loss of crowning amalaka/lantern courses, and missing timber ties",
+      "conservation_action": "Install non-invasive titanium internal tie anchors, lime-pozzolan stabilization, and weatherproof capping"
+    },
+    {
+      "id": "DEF-06",
+      "mesh_node_name": "DEF-06",
+      "title": "Masonry Shear Crack \u2014 Eastern Portico Facade",
+      "category": "Masonry Shear Crack / Fissure",
+      "category_key": "shear_crack",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Eastern Portico Facade",
+      "severity": "Critical",
+      "severity_score": 84,
+      "confidence": 0.977,
+      "supporting_views": 3,
+      "surface_area_m2": 4.0,
+      "face_count": 145,
+      "evidence_crop": "api/damage/crops/DEF-06.jpg",
+      "coordinates": {
+        "x": -41.831,
+        "y": -3.532,
+        "z": 22.091
+      },
+      "colmap_coordinates": {
+        "x": -12.488,
+        "y": -1.378,
+        "z": 817.225
+      },
+      "camera_view": {
+        "pos": [
+          -37.494,
+          -8.565,
+          24.864
+        ],
+        "target": [
+          -41.831,
+          -3.532,
+          22.091
+        ]
+      },
+      "dimensions": "Span 4.19m \u00d7 3.05m \u00d7 2.10m (Area 4.00 m\u00b2)",
+      "probable_cause": "Differential overburden stress from upper shikhara load and thermal expansion cycling",
+      "conservation_action": "Inject hydraulic lime (NHL 3.5) micro-grout and install concealed non-corrosive composite pins"
+    },
+    {
+      "id": "DEF-07",
+      "mesh_node_name": "DEF-07",
+      "title": "Masonry Shear Crack \u2014 North Fluted Pilasters",
+      "category": "Masonry Shear Crack / Fissure",
+      "category_key": "shear_crack",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North Fluted Pilasters",
+      "severity": "Critical",
+      "severity_score": 83,
+      "confidence": 0.98,
+      "supporting_views": 10,
+      "surface_area_m2": 3.83,
+      "face_count": 221,
+      "evidence_crop": "api/damage/crops/DEF-07.jpg",
+      "coordinates": {
+        "x": 46.738,
+        "y": -1.355,
+        "z": 16.86
+      },
+      "colmap_coordinates": {
+        "x": 76.081,
+        "y": 0.799,
+        "z": 811.994
+      },
+      "camera_view": {
+        "pos": [
+          44.775,
+          5.397,
+          18.407
+        ],
+        "target": [
+          46.738,
+          -1.355,
+          16.86
+        ]
+      },
+      "dimensions": "Span 11.57m \u00d7 10.75m \u00d7 10.52m (Area 3.83 m\u00b2)",
+      "probable_cause": "Differential overburden stress from upper shikhara load and thermal expansion cycling",
+      "conservation_action": "Inject hydraulic lime (NHL 3.5) micro-grout and install concealed non-corrosive composite pins"
+    },
+    {
+      "id": "DEF-08",
+      "mesh_node_name": "DEF-08",
+      "title": "Masonry Shear Crack \u2014 Upper Shikhara Crown",
+      "category": "Masonry Shear Crack / Fissure",
+      "category_key": "shear_crack",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Upper Shikhara Crown",
+      "severity": "Critical",
+      "severity_score": 83,
+      "confidence": 0.98,
+      "supporting_views": 2,
+      "surface_area_m2": 3.82,
+      "face_count": 235,
+      "evidence_crop": "api/damage/crops/DEF-08.jpg",
+      "coordinates": {
+        "x": -44.188,
+        "y": -0.865,
+        "z": 27.422
+      },
+      "colmap_coordinates": {
+        "x": -14.845,
+        "y": 1.29,
+        "z": 822.557
+      },
+      "camera_view": {
+        "pos": [
+          -42.038,
+          -7.611,
+          28.728
+        ],
+        "target": [
+          -44.188,
+          -0.865,
+          27.422
+        ]
+      },
+      "dimensions": "Span 7.20m \u00d7 4.48m \u00d7 6.67m (Area 3.82 m\u00b2)",
+      "probable_cause": "Differential overburden stress from upper shikhara load and thermal expansion cycling",
+      "conservation_action": "Inject hydraulic lime (NHL 3.5) micro-grout and install concealed non-corrosive composite pins"
+    },
+    {
+      "id": "DEF-09",
+      "mesh_node_name": "DEF-09",
+      "title": "Masonry Shear Crack \u2014 Southern Wall",
+      "category": "Masonry Shear Crack / Fissure",
+      "category_key": "shear_crack",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Southern Wall",
+      "severity": "Moderate",
+      "severity_score": 79,
+      "confidence": 0.84,
+      "supporting_views": 3,
+      "surface_area_m2": 2.85,
+      "face_count": 186,
+      "evidence_crop": "api/damage/crops/DEF-09.jpg",
+      "coordinates": {
+        "x": -43.587,
+        "y": -4.753,
+        "z": 23.616
+      },
+      "colmap_coordinates": {
+        "x": -14.244,
+        "y": -2.599,
+        "z": 818.75
+      },
+      "camera_view": {
+        "pos": [
+          -42.278,
+          -8.91,
+          25.873
+        ],
+        "target": [
+          -43.587,
+          -4.753,
+          23.616
+        ]
+      },
+      "dimensions": "Span 1.72m \u00d7 1.66m \u00d7 1.18m (Area 2.85 m\u00b2)",
+      "probable_cause": "Differential overburden stress from upper shikhara load and thermal expansion cycling",
+      "conservation_action": "Inject hydraulic lime (NHL 3.5) micro-grout and install concealed non-corrosive composite pins"
+    },
+    {
+      "id": "DEF-10",
+      "mesh_node_name": "DEF-10",
+      "title": "Material Spalling & Ashlar Delamination \u2014 West Portico Pilasters",
+      "category": "Material Spalling & Ashlar Delamination",
+      "category_key": "spalling",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 West Portico Pilasters",
+      "severity": "Moderate",
+      "severity_score": 70,
+      "confidence": 0.98,
+      "supporting_views": 5,
+      "surface_area_m2": 3.8,
+      "face_count": 211,
+      "evidence_crop": "api/damage/crops/DEF-10.jpg",
+      "coordinates": {
+        "x": 45.943,
+        "y": -1.096,
+        "z": 14.596
+      },
+      "colmap_coordinates": {
+        "x": 75.286,
+        "y": 1.058,
+        "z": 809.731
+      },
+      "camera_view": {
+        "pos": [
+          42.644,
+          5.081,
+          16.268
+        ],
+        "target": [
+          45.943,
+          -1.096,
+          14.596
+        ]
+      },
+      "dimensions": "Span 9.91m \u00d7 10.11m \u00d7 9.33m (Area 3.80 m\u00b2)",
+      "probable_cause": "Salt-crystallization pressure, freeze-thaw fatigue, and abrasive Salt Range wind erosion",
+      "conservation_action": "Desalination poulticing followed by compatible lime-sandstone sacrificial consolidation"
+    },
+    {
+      "id": "DEF-11",
+      "mesh_node_name": "DEF-11",
+      "title": "Material Spalling & Ashlar Delamination \u2014 Sanctum Portico Entrance & Jambs",
+      "category": "Material Spalling & Ashlar Delamination",
+      "category_key": "spalling",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Sanctum Portico Entrance & Jambs",
+      "severity": "Moderate",
+      "severity_score": 70,
+      "confidence": 0.921,
+      "supporting_views": 3,
+      "surface_area_m2": 3.81,
+      "face_count": 247,
+      "evidence_crop": "api/damage/crops/DEF-11.jpg",
+      "coordinates": {
+        "x": 40.877,
+        "y": 0.078,
+        "z": 12.77
+      },
+      "colmap_coordinates": {
+        "x": 70.22,
+        "y": 2.232,
+        "z": 807.905
+      },
+      "camera_view": {
+        "pos": [
+          33.826,
+          -0.081,
+          14.217
+        ],
+        "target": [
+          40.877,
+          0.078,
+          12.77
+        ]
+      },
+      "dimensions": "Span 1.65m \u00d7 1.79m \u00d7 3.52m (Area 3.81 m\u00b2)",
+      "probable_cause": "Salt-crystallization pressure, freeze-thaw fatigue, and abrasive Salt Range wind erosion",
+      "conservation_action": "Desalination poulticing followed by compatible lime-sandstone sacrificial consolidation"
+    },
+    {
+      "id": "DEF-12",
+      "mesh_node_name": "DEF-12",
+      "title": "Material Spalling & Ashlar Delamination \u2014 Upper Shikhara Crown",
+      "category": "Material Spalling & Ashlar Delamination",
+      "category_key": "spalling",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Upper Shikhara Crown",
+      "severity": "Moderate",
+      "severity_score": 70,
+      "confidence": 0.98,
+      "supporting_views": 3,
+      "surface_area_m2": 3.85,
+      "face_count": 247,
+      "evidence_crop": "api/damage/crops/DEF-12.jpg",
+      "coordinates": {
+        "x": -45.246,
+        "y": -0.949,
+        "z": 27.396
+      },
+      "colmap_coordinates": {
+        "x": -15.903,
+        "y": 1.206,
+        "z": 822.531
+      },
+      "camera_view": {
+        "pos": [
+          -48.529,
+          -6.584,
+          30.448
+        ],
+        "target": [
+          -45.246,
+          -0.949,
+          27.396
+        ]
+      },
+      "dimensions": "Span 6.10m \u00d7 6.32m \u00d7 7.23m (Area 3.85 m\u00b2)",
+      "probable_cause": "Salt-crystallization pressure, freeze-thaw fatigue, and abrasive Salt Range wind erosion",
+      "conservation_action": "Desalination poulticing followed by compatible lime-sandstone sacrificial consolidation"
+    },
+    {
+      "id": "DEF-13",
+      "mesh_node_name": "DEF-13",
+      "title": "Material Spalling & Ashlar Delamination \u2014 Western Facade",
+      "category": "Material Spalling & Ashlar Delamination",
+      "category_key": "spalling",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Western Facade",
+      "severity": "Moderate",
+      "severity_score": 67,
+      "confidence": 0.6,
+      "supporting_views": 1,
+      "surface_area_m2": 3.8,
+      "face_count": 192,
+      "evidence_crop": "api/damage/crops/DEF-13.jpg",
+      "coordinates": {
+        "x": -48.992,
+        "y": -1.262,
+        "z": 23.842
+      },
+      "colmap_coordinates": {
+        "x": -19.649,
+        "y": 0.893,
+        "z": 818.977
+      },
+      "camera_view": {
+        "pos": [
+          -54.592,
+          -4.852,
+          26.596
+        ],
+        "target": [
+          -48.992,
+          -1.262,
+          23.842
+        ]
+      },
+      "dimensions": "Span 2.26m \u00d7 2.73m \u00d7 0.60m (Area 3.80 m\u00b2)",
+      "probable_cause": "Salt-crystallization pressure, freeze-thaw fatigue, and abrasive Salt Range wind erosion",
+      "conservation_action": "Desalination poulticing followed by compatible lime-sandstone sacrificial consolidation"
+    },
+    {
+      "id": "DEF-14",
+      "mesh_node_name": "DEF-14",
+      "title": "Joint Erosion \u2014 Trifoliate Portico Upper Lintel & Pediment",
+      "category": "Joint Erosion / Mortar Depletion",
+      "category_key": "joint_erosion",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Trifoliate Portico Upper Lintel & Pediment",
+      "severity": "Moderate",
+      "severity_score": 62,
+      "confidence": 0.98,
+      "supporting_views": 6,
+      "surface_area_m2": 3.81,
+      "face_count": 176,
+      "evidence_crop": "api/damage/crops/DEF-14.jpg",
+      "coordinates": {
+        "x": 42.787,
+        "y": -4.272,
+        "z": 16.596
+      },
+      "colmap_coordinates": {
+        "x": 72.13,
+        "y": -2.118,
+        "z": 811.73
+      },
+      "camera_view": {
+        "pos": [
+          35.761,
+          -5.183,
+          17.878
+        ],
+        "target": [
+          42.787,
+          -4.272,
+          16.596
+        ]
+      },
+      "dimensions": "Span 4.49m \u00d7 9.20m \u00d7 10.17m (Area 3.81 m\u00b2)",
+      "probable_cause": "Intense monsoon runoff leaching bedding mortar and fine stone particles from dry ashlar courses",
+      "conservation_action": "Deep joint cleaning and repointing with natural hydraulic lime (NHL 3.5) matched aggregate"
+    },
+    {
+      "id": "DEF-15",
+      "mesh_node_name": "DEF-15",
+      "title": "Joint Erosion \u2014 Southern Basal Plinth",
+      "category": "Joint Erosion / Mortar Depletion",
+      "category_key": "joint_erosion",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Southern Basal Plinth",
+      "severity": "Moderate",
+      "severity_score": 62,
+      "confidence": 0.98,
+      "supporting_views": 4,
+      "surface_area_m2": 3.82,
+      "face_count": 168,
+      "evidence_crop": "api/damage/crops/DEF-15.jpg",
+      "coordinates": {
+        "x": 49.98,
+        "y": -4.37,
+        "z": 11.775
+      },
+      "colmap_coordinates": {
+        "x": 79.323,
+        "y": -2.215,
+        "z": 806.91
+      },
+      "camera_view": {
+        "pos": [
+          55.495,
+          -8.818,
+          13.053
+        ],
+        "target": [
+          49.98,
+          -4.37,
+          11.775
+        ]
+      },
+      "dimensions": "Span 3.49m \u00d7 7.47m \u00d7 6.89m (Area 3.82 m\u00b2)",
+      "probable_cause": "Intense monsoon runoff leaching bedding mortar and fine stone particles from dry ashlar courses",
+      "conservation_action": "Deep joint cleaning and repointing with natural hydraulic lime (NHL 3.5) matched aggregate"
+    },
+    {
+      "id": "DEF-16",
+      "mesh_node_name": "DEF-16",
+      "title": "Joint Erosion \u2014 Western Portico Plinth & Steps",
+      "category": "Joint Erosion / Mortar Depletion",
+      "category_key": "joint_erosion",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Western Portico Plinth & Steps",
+      "severity": "Moderate",
+      "severity_score": 62,
+      "confidence": 0.98,
+      "supporting_views": 4,
+      "surface_area_m2": 3.81,
+      "face_count": 184,
+      "evidence_crop": "api/damage/crops/DEF-16.jpg",
+      "coordinates": {
+        "x": 41.367,
+        "y": 1.978,
+        "z": 11.843
+      },
+      "colmap_coordinates": {
+        "x": 70.71,
+        "y": 4.133,
+        "z": 806.977
+      },
+      "camera_view": {
+        "pos": [
+          37.08,
+          7.588,
+          13.258
+        ],
+        "target": [
+          41.367,
+          1.978,
+          11.843
+        ]
+      },
+      "dimensions": "Span 1.90m \u00d7 0.88m \u00d7 3.86m (Area 3.81 m\u00b2)",
+      "probable_cause": "Intense monsoon runoff leaching bedding mortar and fine stone particles from dry ashlar courses",
+      "conservation_action": "Deep joint cleaning and repointing with natural hydraulic lime (NHL 3.5) matched aggregate"
+    },
+    {
+      "id": "DEF-17",
+      "mesh_node_name": "DEF-17",
+      "title": "Joint Erosion \u2014 North Fluted Pilasters",
+      "category": "Joint Erosion / Mortar Depletion",
+      "category_key": "joint_erosion",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North Fluted Pilasters",
+      "severity": "Moderate",
+      "severity_score": 62,
+      "confidence": 0.98,
+      "supporting_views": 4,
+      "surface_area_m2": 3.81,
+      "face_count": 184,
+      "evidence_crop": "api/damage/crops/DEF-17.jpg",
+      "coordinates": {
+        "x": 46.457,
+        "y": 2.519,
+        "z": 12.421
+      },
+      "colmap_coordinates": {
+        "x": 75.8,
+        "y": 4.673,
+        "z": 807.555
+      },
+      "camera_view": {
+        "pos": [
+          46.172,
+          9.595,
+          13.717
+        ],
+        "target": [
+          46.457,
+          2.519,
+          12.421
+        ]
+      },
+      "dimensions": "Span 7.94m \u00d7 1.62m \u00d7 7.24m (Area 3.81 m\u00b2)",
+      "probable_cause": "Intense monsoon runoff leaching bedding mortar and fine stone particles from dry ashlar courses",
+      "conservation_action": "Deep joint cleaning and repointing with natural hydraulic lime (NHL 3.5) matched aggregate"
+    },
+    {
+      "id": "DEF-18",
+      "mesh_node_name": "DEF-18",
+      "title": "Salt Sub-Efflorescence & Mineral Crust \u2014 Trifoliate Portico Upper Lintel & Pediment",
+      "category": "Salt Sub-Efflorescence & Mineral Crust",
+      "category_key": "salt_efflorescence",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Trifoliate Portico Upper Lintel & Pediment",
+      "severity": "Moderate",
+      "severity_score": 58,
+      "confidence": 0.84,
+      "supporting_views": 2,
+      "surface_area_m2": 3.86,
+      "face_count": 85,
+      "evidence_crop": "api/damage/crops/DEF-18.jpg",
+      "coordinates": {
+        "x": 43.367,
+        "y": -3.062,
+        "z": 17.895
+      },
+      "colmap_coordinates": {
+        "x": 72.71,
+        "y": -0.907,
+        "z": 813.029
+      },
+      "camera_view": {
+        "pos": [
+          36.584,
+          -4.447,
+          19.151
+        ],
+        "target": [
+          43.367,
+          -3.062,
+          17.895
+        ]
+      },
+      "dimensions": "Span 0.35m \u00d7 2.56m \u00d7 2.45m (Area 3.86 m\u00b2)",
+      "probable_cause": "Capillary moisture transport drawing dissolved Salt Range halite and gypsum salts to the surface",
+      "conservation_action": "Install perimeter capillary drainage control and apply cellulose-pulp desalination poultices"
+    },
+    {
+      "id": "DEF-19",
+      "mesh_node_name": "DEF-19",
+      "title": "Salt Sub-Efflorescence & Mineral Crust \u2014 North-East Upper Shikhara Courses",
+      "category": "Salt Sub-Efflorescence & Mineral Crust",
+      "category_key": "salt_efflorescence",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North-East Upper Shikhara Courses",
+      "severity": "Moderate",
+      "severity_score": 50,
+      "confidence": 0.98,
+      "supporting_views": 7,
+      "surface_area_m2": 0.67,
+      "face_count": 51,
+      "evidence_crop": "api/damage/crops/DEF-19.jpg",
+      "coordinates": {
+        "x": 43.042,
+        "y": 2.604,
+        "z": 20.188
+      },
+      "colmap_coordinates": {
+        "x": 72.385,
+        "y": 4.758,
+        "z": 815.322
+      },
+      "camera_view": {
+        "pos": [
+          43.25,
+          6.201,
+          21.086
+        ],
+        "target": [
+          43.042,
+          2.604,
+          20.188
+        ]
+      },
+      "dimensions": "Span 0.67m \u00d7 0.55m \u00d7 0.65m (Area 0.67 m\u00b2)",
+      "probable_cause": "Capillary moisture transport drawing dissolved Salt Range halite and gypsum salts to the surface",
+      "conservation_action": "Install perimeter capillary drainage control and apply cellulose-pulp desalination poultices"
+    },
+    {
+      "id": "DEF-20",
+      "mesh_node_name": "DEF-20",
+      "title": "Salt Sub-Efflorescence & Mineral Crust \u2014 North-East Upper Shikhara Courses",
+      "category": "Salt Sub-Efflorescence & Mineral Crust",
+      "category_key": "salt_efflorescence",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North-East Upper Shikhara Courses",
+      "severity": "Moderate",
+      "severity_score": 50,
+      "confidence": 0.98,
+      "supporting_views": 4,
+      "surface_area_m2": 0.65,
+      "face_count": 64,
+      "evidence_crop": "api/damage/crops/DEF-20.jpg",
+      "coordinates": {
+        "x": 42.505,
+        "y": 2.566,
+        "z": 18.392
+      },
+      "colmap_coordinates": {
+        "x": 71.848,
+        "y": 4.721,
+        "z": 813.527
+      },
+      "camera_view": {
+        "pos": [
+          41.537,
+          5.671,
+          19.201
+        ],
+        "target": [
+          42.505,
+          2.566,
+          18.392
+        ]
+      },
+      "dimensions": "Span 0.37m \u00d7 0.36m \u00d7 0.80m (Area 0.65 m\u00b2)",
+      "probable_cause": "Capillary moisture transport drawing dissolved Salt Range halite and gypsum salts to the surface",
+      "conservation_action": "Install perimeter capillary drainage control and apply cellulose-pulp desalination poultices"
+    },
+    {
+      "id": "DEF-21",
+      "mesh_node_name": "DEF-21",
+      "title": "Salt Sub-Efflorescence & Mineral Crust \u2014 North-East Upper Shikhara Courses",
+      "category": "Salt Sub-Efflorescence & Mineral Crust",
+      "category_key": "salt_efflorescence",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 North-East Upper Shikhara Courses",
+      "severity": "Moderate",
+      "severity_score": 49,
+      "confidence": 0.892,
+      "supporting_views": 3,
+      "surface_area_m2": 0.47,
+      "face_count": 35,
+      "evidence_crop": "api/damage/crops/DEF-21.jpg",
+      "coordinates": {
+        "x": 51.127,
+        "y": 2.493,
+        "z": 19.805
+      },
+      "colmap_coordinates": {
+        "x": 80.47,
+        "y": 4.647,
+        "z": 814.94
+      },
+      "camera_view": {
+        "pos": [
+          53.409,
+          4.71,
+          20.382
+        ],
+        "target": [
+          51.127,
+          2.493,
+          19.805
+        ]
+      },
+      "dimensions": "Span 0.30m \u00d7 0.43m \u00d7 0.66m (Area 0.47 m\u00b2)",
+      "probable_cause": "Capillary moisture transport drawing dissolved Salt Range halite and gypsum salts to the surface",
+      "conservation_action": "Install perimeter capillary drainage control and apply cellulose-pulp desalination poultices"
+    },
+    {
+      "id": "DEF-22",
+      "mesh_node_name": "DEF-22",
+      "title": "Bio-Crust & Lichen Colonization \u2014 Eastern Portico Facade",
+      "category": "Bio-Crust & Lichen Colonization",
+      "category_key": "biological_growth",
+      "temple_name": "West Shrine (Temple 2)",
+      "location_description": "West Shrine \u2014 Eastern Portico Facade",
+      "severity": "Minor",
+      "severity_score": 45,
+      "confidence": 0.98,
+      "supporting_views": 2,
+      "surface_area_m2": 4.06,
+      "face_count": 226,
+      "evidence_crop": "api/damage/crops/DEF-22.jpg",
+      "coordinates": {
+        "x": -42.044,
+        "y": -4.287,
+        "z": 22.078
+      },
+      "colmap_coordinates": {
+        "x": -12.701,
+        "y": -2.132,
+        "z": 817.213
+      },
+      "camera_view": {
+        "pos": [
+          -36.88,
+          -5.794,
+          24.072
+        ],
+        "target": [
+          -42.044,
+          -4.287,
+          22.078
+        ]
+      },
+      "dimensions": "Span 2.35m \u00d7 1.27m \u00d7 1.88m (Area 4.06 m\u00b2)",
+      "probable_cause": "Seasonal humidity retention in shaded vertical pilaster flutes and horizontal ledges",
+      "conservation_action": "Gentle soft-bristle dry removal and low-toxicity quaternary ammonium biocidal treatment"
+    },
+    {
+      "id": "DEF-23",
+      "mesh_node_name": "DEF-23",
+      "title": "Bio-Crust & Lichen Colonization \u2014 Shikhara Summit (Amalaka Zone)",
+      "category": "Bio-Crust & Lichen Colonization",
+      "category_key": "biological_growth",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Shikhara Summit (Amalaka Zone)",
+      "severity": "Minor",
+      "severity_score": 36,
+      "confidence": 0.98,
+      "supporting_views": 4,
+      "surface_area_m2": 0.75,
+      "face_count": 40,
+      "evidence_crop": "api/damage/crops/DEF-23.jpg",
+      "coordinates": {
+        "x": 46.016,
+        "y": 1.695,
+        "z": 23.106
+      },
+      "colmap_coordinates": {
+        "x": 75.359,
+        "y": 3.85,
+        "z": 818.241
+      },
+      "camera_view": {
+        "pos": [
+          44.835,
+          6.06,
+          23.94
+        ],
+        "target": [
+          46.016,
+          1.695,
+          23.106
+        ]
+      },
+      "dimensions": "Span 1.39m \u00d7 0.34m \u00d7 0.79m (Area 0.75 m\u00b2)",
+      "probable_cause": "Seasonal humidity retention in shaded vertical pilaster flutes and horizontal ledges",
+      "conservation_action": "Gentle soft-bristle dry removal and low-toxicity quaternary ammonium biocidal treatment"
+    },
+    {
+      "id": "DEF-24",
+      "mesh_node_name": "DEF-24",
+      "title": "Bio-Crust & Lichen Colonization \u2014 Shikhara Summit (Amalaka Zone)",
+      "category": "Bio-Crust & Lichen Colonization",
+      "category_key": "biological_growth",
+      "temple_name": "Main Temple (Temple 1)",
+      "location_description": "Main Temple \u2014 Shikhara Summit (Amalaka Zone)",
+      "severity": "Minor",
+      "severity_score": 36,
+      "confidence": 0.98,
+      "supporting_views": 2,
+      "surface_area_m2": 0.69,
+      "face_count": 45,
+      "evidence_crop": "api/damage/crops/DEF-24.jpg",
+      "coordinates": {
+        "x": 49.851,
+        "y": -4.703,
+        "z": 23.265
+      },
+      "colmap_coordinates": {
+        "x": 79.194,
+        "y": -2.548,
+        "z": 818.4
+      },
+      "camera_view": {
+        "pos": [
+          52.198,
+          -8.578,
+          24.121
+        ],
+        "target": [
+          49.851,
+          -4.703,
+          23.265
+        ]
+      },
+      "dimensions": "Span 1.55m \u00d7 0.23m \u00d7 0.83m (Area 0.69 m\u00b2)",
+      "probable_cause": "Seasonal humidity retention in shaded vertical pilaster flutes and horizontal ledges",
+      "conservation_action": "Gentle soft-bristle dry removal and low-toxicity quaternary ammonium biocidal treatment"
     }
   ]
 }

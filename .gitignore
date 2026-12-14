@@ -9,6 +9,10 @@ venv/
 env/
 ENV/
 
+# Pretrained AI model weights (auto-downloaded / local cache)
+src/damage_detection/weights/*.pt
+src/damage_detection/weights/*.ts
+
 # Environment variables & secrets
 .env
 .env.*
