@@ -1085,3 +1085,67 @@ body {
   padding: 0 4px;
 }
 .measure-item-del:hover { color: #ef4444; }
+
+/* Responsive Viewer Breakpoints (Tablets & Mobile) */
+@media (max-width: 1120px) {
+  .app-header {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .header-center {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .main-tabs-container {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .left-panel {
+    width: 270px;
+  }
+}
+
+@media (max-width: 780px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .status-indicator,
+  .tab-badge,
+  .brand-text .subtitle {
+    display: none;
+  }
+
+  .main-tab {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .main-container {
+    flex-direction: column-reverse;
+    overflow: visible;
+  }
+
+  .viewport-container,
+  #canvas-container {
+    height: 54vh;
+    min-height: 310px;
+  }
+
+  .left-panel {
+    width: 100%;
+    max-height: none;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+  }
+}

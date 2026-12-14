@@ -1,0 +1,14 @@
+{
+  "name": "virsa3d-preserving-heritage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virsa 3D — Preserving Heritage: Soon Valley 3D Digital Twin, Heritage Education, Tourism & Monetization Platform built on SSD principles.",
+  "scripts": {
+    "install:all": "npm.cmd install && npm.cmd --prefix server install && npm.cmd --prefix client install",
+    "dev:server": "node --watch server/src/index.js",
+    "dev:client": "npm.cmd --prefix client run dev",
+    "build": "npm.cmd --prefix client run build",
+    "start": "node server/src/index.js",
+    "test": "node --test server/tests/*.test.js"
+  }
+}

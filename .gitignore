@@ -25,7 +25,16 @@ data/*
 
 # Overleaf paper project & PDFs (User constraint: DO NOT upload Overleaf project or PDFs)
 virsa3d_overleaf_project/
+virsa_srs_overleaf_project/
 *.pdf
+
+# Node & Full-Stack Platform runtime/build artifacts
+node_modules/
+soon/client/dist/
+soon/server/data/.auth_secret
+soon/server/data/uploads/
+soon/server/data/generated/
+*.lnk
 
 # Large binary intermediate databases & scratch workspaces
 scripts_archive_past/
@@ -35,6 +44,8 @@ src/web/static/amb_temple_web.obj
 *.db-*
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
 colmap_workspaces/
 3dgs_models/
 stage_1_photogrammetry/

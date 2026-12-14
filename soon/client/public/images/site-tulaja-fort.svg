@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#3B2314"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="220" x2="0" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6238"/>
+      <stop offset="50%" stop-color="#3D2C1E"/>
+      <stop offset="100%" stop-color="#090C11"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="910" cy="185" r="95" fill="#F59E0B" fill-opacity="0.16"/>
+  <circle cx="910" cy="185" r="55" fill="#FBBF24" fill-opacity="0.28"/>
+  <!-- Distant Salt Range Ridges -->
+  <path d="M0 440 L180 340 L370 395 L560 310 L790 380 L1020 295 L1200 360 L1200 675 L0 675 Z" fill="#1E293B" opacity="0.55"/>
+  <!-- Sheer Limestone Cliff & Tulaja Citadel -->
+  <path d="M160 675 L250 320 L310 280 L760 280 L835 340 L940 675 Z" fill="url(#cliff)"/>
+  <!-- Fortification Battlements -->
+  <path d="M310 280 L310 232 L345 232 L345 248 L385 248 L385 225 L435 225 L435 248 L520 248 L520 218 L575 218 L575 248 L675 248 L675 232 L735 232 L735 280 Z" fill="#D4A359" fill-opacity="0.45" stroke="#E8C589" stroke-width="2"/>
+  <text x="64" y="70" fill="#E8C589" font-family="monospace" font-size="15" font-weight="700">PHASE 2 UPCOMING DIGITAL TWIN · TULAJA FORT ESCARPMENT</text>
+  <text x="64" y="96" fill="#CBD5E1" font-family="monospace" font-size="13">Soon Valley Cliff Citadel · 940 m ASL · Scheduled RTK-UAV Oblique Mapping</text>
+</svg>

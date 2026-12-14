@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="radar" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#070A10"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#radar)"/>
+  <!-- Elevation Rings -->
+  <circle cx="600" cy="340" r="290" stroke="#38BDF8" stroke-opacity="0.16" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <circle cx="600" cy="340" r="215" stroke="#D4A359" stroke-opacity="0.28" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <circle cx="600" cy="340" r="140" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <ellipse cx="600" cy="340" rx="260" ry="110" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" transform="rotate(-14 600 340)"/>
+  <ellipse cx="600" cy="340" rx="260" ry="110" stroke="#E8C589" stroke-opacity="0.4" stroke-width="1.5" transform="rotate(14 600 340)"/>
+  <!-- Temple Plinth Footprint -->
+  <rect x="530" y="275" width="140" height="130" rx="6" fill="#D4A359" fill-opacity="0.18" stroke="#E8C589" stroke-width="2"/>
+  <polygon points="600,292 645,382 555,382" fill="#E8C589" fill-opacity="0.35" stroke="#F5D08A" stroke-width="2"/>
+  <!-- Camera Nodes -->
+  <g fill="#38BDF8">
+    <circle cx="340" cy="340" r="6"/><circle cx="860" cy="340" r="6"/>
+    <circle cx="600" cy="125" r="6"/><circle cx="600" cy="555" r="6"/>
+    <circle cx="420" cy="195" r="5"/><circle cx="780" cy="195" r="5"/>
+    <circle cx="420" cy="485" r="5"/><circle cx="780" cy="485" r="5"/>
+  </g>
+  <text x="60" y="65" fill="#38BDF8" font-family="monospace" font-size="16" font-weight="700">AERIAL UAV CROSS-VIEW FLIGHT TELEMETRY · 146 CALIBRATED POSES</text>
+  <text x="60" y="92" fill="#94A3B8" font-family="monospace" font-size="13">Altitude: 822.5 m ASL · GSD: 2.10 mm/px · Vertical Voids Reduced: 21.55% → 0.02%</text>
+  <text x="60" y="625" fill="#E8C589" font-family="monospace" font-size="14">CONFIG C (SV-H3D FULL): 99.98% FACADE COVERAGE · WGS 84 / UTM ZONE 43N</text>
+</svg>
